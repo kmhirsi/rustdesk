@@ -1,0 +1,4003 @@
+{
+  "version": 3,
+  "name": "rustdesk-delamain-test",
+  "commit": "6fe8bfa",
+  "generatedAt": "2026-12-24T13:54:43.440Z",
+  "kind": "visual",
+  "files": {
+    "listed": 1183,
+    "excluded": 171,
+    "scanned": 1012,
+    "read": 162,
+    "values": 1416
+  },
+  "stacks": [
+    {
+      "surface": "flutter",
+      "label": "Flutter",
+      "read": true,
+      "files": 128,
+      "sample": [
+        "flutter/lib/common.dart",
+        "flutter/lib/common/formatter/id_formatter.dart",
+        "flutter/lib/common/hbbs/hbbs.dart",
+        "flutter/lib/common/widgets/address_book.dart",
+        "flutter/lib/common/widgets/animated_rotation_widget.dart"
+      ],
+      "folders": [
+        {
+          "folder": "flutter/lib",
+          "count": 127
+        },
+        {
+          "folder": "flutter",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "surface": "android",
+      "label": "Android views (XML resources)",
+      "read": true,
+      "files": 20,
+      "sample": [
+        "flutter/android/app/src/debug/AndroidManifest.xml",
+        "flutter/android/app/src/main/AndroidManifest.xml",
+        "flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/BootReceiver.kt",
+        "flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/FloatingWindowService.kt",
+        "flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/InputService.kt"
+      ],
+      "folders": [
+        {
+          "folder": "flutter/android",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "surface": "web",
+      "label": "Web (CSS and markup)",
+      "read": true,
+      "files": 11,
+      "sample": [
+        "src/ui/chatbox.html",
+        "src/ui/cm.css",
+        "src/ui/cm.html",
+        "src/ui/common.css",
+        "src/ui/file_transfer.css"
+      ],
+      "folders": [
+        {
+          "folder": "src/ui",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "surface": "uikit",
+      "label": "UIKit",
+      "read": true,
+      "files": 2,
+      "sample": [
+        "flutter/ios/Runner/AppDelegate.swift",
+        "flutter/ios/Runner/SceneDelegate.swift"
+      ],
+      "folders": [
+        {
+          "folder": "flutter/ios",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "docs": [],
+  "tokens": [
+    {
+      "name": "primary",
+      "kind": "colour",
+      "values": [
+        "#0071ff"
+      ],
+      "file": "flutter/android/app/src/main/res/values/colors.xml",
+      "line": 3,
+      "uses": 10,
+      "sites": 9
+    },
+    {
+      "name": "ic_launcher_background",
+      "kind": "colour",
+      "values": [
+        "#ffffff"
+      ],
+      "file": "flutter/android/app/src/main/res/values/ic_launcher_background.xml",
+      "line": 3,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "grayBg",
+      "kind": "colour",
+      "values": [
+        "#efeff2"
+      ],
+      "file": "flutter/lib/common.dart",
+      "line": 252,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "accent",
+      "kind": "colour",
+      "values": [
+        "#0071ff"
+      ],
+      "file": "flutter/lib/common.dart",
+      "line": 253,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "accent50",
+      "kind": "colour",
+      "values": [
+        "#0071ff77"
+      ],
+      "file": "flutter/lib/common.dart",
+      "line": 254,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "accent80",
+      "kind": "colour",
+      "values": [
+        "#0071ffaa"
+      ],
+      "file": "flutter/lib/common.dart",
+      "line": 255,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "canvasColor",
+      "kind": "colour",
+      "values": [
+        "#212121"
+      ],
+      "file": "flutter/lib/common.dart",
+      "line": 256,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "border",
+      "kind": "colour",
+      "values": [
+        "#cccccc"
+      ],
+      "file": "flutter/lib/common.dart",
+      "line": 257,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "idColor",
+      "kind": "colour",
+      "values": [
+        "#00b6f0"
+      ],
+      "file": "flutter/lib/common.dart",
+      "line": 258,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "darkGray",
+      "kind": "colour",
+      "values": [
+        "#949494"
+      ],
+      "file": "flutter/lib/common.dart",
+      "line": 259,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "cmIdColor",
+      "kind": "colour",
+      "values": [
+        "#21790b"
+      ],
+      "file": "flutter/lib/common.dart",
+      "line": 260,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "button",
+      "kind": "colour",
+      "values": [
+        "#2c8cff"
+      ],
+      "file": "flutter/lib/common.dart",
+      "line": 262,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "hoverBorder",
+      "kind": "colour",
+      "values": [
+        "#999999"
+      ],
+      "file": "flutter/lib/common.dart",
+      "line": 263,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "kColorWarn",
+      "kind": "colour",
+      "values": [
+        "#f5853b"
+      ],
+      "file": "flutter/lib/consts.dart",
+      "line": 302,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "borderColor",
+      "kind": "colour",
+      "values": [
+        "#2f65ba"
+      ],
+      "file": "flutter/lib/desktop/pages/desktop_home_page.dart",
+      "line": 36,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "_kImageBorderColor",
+      "kind": "colour",
+      "values": [
+        "#caf702"
+      ],
+      "file": "flutter/lib/desktop/widgets/kb_layout_type_chooser.dart",
+      "line": 15,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "sidebarColor",
+      "kind": "colour",
+      "values": [
+        "#0c6af6"
+      ],
+      "file": "flutter/lib/desktop/widgets/titlebar_widget.dart",
+      "line": 3,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "backgroundStartColor",
+      "kind": "colour",
+      "values": [
+        "#0583ea"
+      ],
+      "file": "flutter/lib/desktop/widgets/titlebar_widget.dart",
+      "line": 4,
+      "uses": 0,
+      "sites": 0
+    },
+    {
+      "name": "backgroundEndColor",
+      "kind": "colour",
+      "values": [
+        "#0697ea"
+      ],
+      "file": "flutter/lib/desktop/widgets/titlebar_widget.dart",
+      "line": 5,
+      "uses": 0,
+      "sites": 0
+    }
+  ],
+  "tokenCounts": {
+    "colour": 19,
+    "space": 0,
+    "radius": 0,
+    "size": 0,
+    "font": 0
+  },
+  "share": {
+    "colour": {
+      "refs": 10,
+      "literals": 155,
+      "share": 0.06060606060606061
+    },
+    "space": {
+      "refs": 0,
+      "literals": 479,
+      "share": 0
+    },
+    "radius": {
+      "refs": 0,
+      "literals": 97,
+      "share": 0
+    },
+    "size": {
+      "refs": 0,
+      "literals": 154,
+      "share": 0
+    },
+    "font": {
+      "refs": 0,
+      "literals": 5,
+      "share": 0
+    }
+  },
+  "unresolved": [
+    {
+      "name": "background",
+      "count": 35
+    },
+    {
+      "name": "titleLarge",
+      "count": 22
+    },
+    {
+      "name": "bodySmall",
+      "count": 10
+    },
+    {
+      "name": "error",
+      "count": 7
+    },
+    {
+      "name": "surfaceContainerHighest",
+      "count": 4
+    },
+    {
+      "name": "bodyMedium",
+      "count": 3
+    },
+    {
+      "name": "onSurfaceVariant",
+      "count": 3
+    },
+    {
+      "name": "white",
+      "count": 2
+    },
+    {
+      "name": "titleSmall",
+      "count": 2
+    },
+    {
+      "name": "transparent",
+      "count": 1
+    },
+    {
+      "name": "titleMedium",
+      "count": 1
+    },
+    {
+      "name": "headlineMedium",
+      "count": 1
+    },
+    {
+      "name": "onSurface",
+      "count": 1
+    }
+  ],
+  "unused": [
+    {
+      "name": "ic_launcher_background",
+      "kind": "colour",
+      "site": "flutter/android/app/src/main/res/values/ic_launcher_background.xml:3"
+    },
+    {
+      "name": "grayBg",
+      "kind": "colour",
+      "site": "flutter/lib/common.dart:252"
+    },
+    {
+      "name": "accent",
+      "kind": "colour",
+      "site": "flutter/lib/common.dart:253"
+    },
+    {
+      "name": "accent50",
+      "kind": "colour",
+      "site": "flutter/lib/common.dart:254"
+    },
+    {
+      "name": "accent80",
+      "kind": "colour",
+      "site": "flutter/lib/common.dart:255"
+    },
+    {
+      "name": "canvasColor",
+      "kind": "colour",
+      "site": "flutter/lib/common.dart:256"
+    },
+    {
+      "name": "border",
+      "kind": "colour",
+      "site": "flutter/lib/common.dart:257"
+    },
+    {
+      "name": "idColor",
+      "kind": "colour",
+      "site": "flutter/lib/common.dart:258"
+    },
+    {
+      "name": "darkGray",
+      "kind": "colour",
+      "site": "flutter/lib/common.dart:259"
+    },
+    {
+      "name": "cmIdColor",
+      "kind": "colour",
+      "site": "flutter/lib/common.dart:260"
+    },
+    {
+      "name": "button",
+      "kind": "colour",
+      "site": "flutter/lib/common.dart:262"
+    },
+    {
+      "name": "hoverBorder",
+      "kind": "colour",
+      "site": "flutter/lib/common.dart:263"
+    },
+    {
+      "name": "kColorWarn",
+      "kind": "colour",
+      "site": "flutter/lib/consts.dart:302"
+    },
+    {
+      "name": "borderColor",
+      "kind": "colour",
+      "site": "flutter/lib/desktop/pages/desktop_home_page.dart:36"
+    },
+    {
+      "name": "_kImageBorderColor",
+      "kind": "colour",
+      "site": "flutter/lib/desktop/widgets/kb_layout_type_chooser.dart:15"
+    },
+    {
+      "name": "sidebarColor",
+      "kind": "colour",
+      "site": "flutter/lib/desktop/widgets/titlebar_widget.dart:3"
+    },
+    {
+      "name": "backgroundStartColor",
+      "kind": "colour",
+      "site": "flutter/lib/desktop/widgets/titlebar_widget.dart:4"
+    },
+    {
+      "name": "backgroundEndColor",
+      "kind": "colour",
+      "site": "flutter/lib/desktop/widgets/titlebar_widget.dart:5"
+    }
+  ],
+  "palette": [
+    {
+      "hex": "#ffffff",
+      "name": "grey-50",
+      "count": 24,
+      "literals": 23,
+      "tokens": [
+        "ic_launcher_background"
+      ],
+      "members": [
+        "#ffffff"
+      ]
+    },
+    {
+      "hex": "#808080",
+      "name": "grey-400",
+      "count": 14,
+      "literals": 14,
+      "tokens": [],
+      "members": [
+        "#808080"
+      ]
+    },
+    {
+      "hex": "#000000",
+      "name": "grey-950",
+      "count": 11,
+      "literals": 11,
+      "tokens": [],
+      "members": [
+        "#000000"
+      ]
+    },
+    {
+      "hex": "#dddddd",
+      "name": "grey-100",
+      "count": 13,
+      "literals": 13,
+      "tokens": [],
+      "members": [
+        "#dddddd",
+        "#d9d9d9",
+        "#e0e0e0",
+        "#e4e4e4"
+      ]
+    },
+    {
+      "hex": "#0071ff",
+      "name": "indigo-400",
+      "count": 7,
+      "literals": 2,
+      "tokens": [
+        "primary",
+        "accent",
+        "accent50",
+        "accent80",
+        "sidebarColor"
+      ],
+      "members": [
+        "#0071ff",
+        "#0c6af6"
+      ]
+    },
+    {
+      "hex": "#24252b",
+      "name": "grey-750",
+      "count": 7,
+      "literals": 6,
+      "tokens": [
+        "canvasColor"
+      ],
+      "members": [
+        "#24252b",
+        "#212121"
+      ]
+    },
+    {
+      "hex": "#ffcc00",
+      "name": "yellow-150",
+      "count": 4,
+      "literals": 4,
+      "tokens": [],
+      "members": [
+        "#ffcc00"
+      ]
+    },
+    {
+      "hex": "#ff0000",
+      "name": "orange-350",
+      "count": 5,
+      "literals": 5,
+      "tokens": [],
+      "members": [
+        "#ff0000",
+        "#f82600"
+      ]
+    },
+    {
+      "hex": "#2c8cff",
+      "name": "indigo-350",
+      "count": 3,
+      "literals": 2,
+      "tokens": [
+        "button"
+      ],
+      "members": [
+        "#2c8cff"
+      ]
+    },
+    {
+      "hex": "#32bea6",
+      "name": "teal-300",
+      "count": 3,
+      "literals": 3,
+      "tokens": [],
+      "members": [
+        "#32bea6"
+      ]
+    },
+    {
+      "hex": "#e04f5f",
+      "name": "red-350",
+      "count": 3,
+      "literals": 3,
+      "tokens": [],
+      "members": [
+        "#e04f5f"
+      ]
+    },
+    {
+      "hex": "#e242bc",
+      "name": "pink-350",
+      "count": 3,
+      "literals": 3,
+      "tokens": [],
+      "members": [
+        "#e242bc"
+      ]
+    },
+    {
+      "hex": "#f4727c",
+      "name": "red-300",
+      "count": 3,
+      "literals": 3,
+      "tokens": [],
+      "members": [
+        "#f4727c"
+      ]
+    },
+    {
+      "hex": "#008000",
+      "name": "green-500",
+      "count": 4,
+      "literals": 4,
+      "tokens": [],
+      "members": [
+        "#008000",
+        "#007f00"
+      ]
+    },
+    {
+      "hex": "#0000ff",
+      "name": "indigo-550",
+      "count": 2,
+      "literals": 2,
+      "tokens": [],
+      "members": [
+        "#0000ff"
+      ]
+    },
+    {
+      "hex": "#1a1a1a",
+      "name": "grey-800",
+      "count": 4,
+      "literals": 4,
+      "tokens": [],
+      "members": [
+        "#1a1a1a",
+        "#18191e"
+      ]
+    },
+    {
+      "hex": "#cccccc",
+      "name": "grey-150",
+      "count": 4,
+      "literals": 3,
+      "tokens": [
+        "border"
+      ],
+      "members": [
+        "#cccccc",
+        "#d2d2d2",
+        "#d1d1d1"
+      ]
+    },
+    {
+      "hex": "#bbbbbb",
+      "name": "grey-200",
+      "count": 4,
+      "literals": 4,
+      "tokens": [],
+      "members": [
+        "#bbbbbb",
+        "#c0c0c0"
+      ]
+    },
+    {
+      "hex": "#e5e5e5",
+      "name": "grey-100",
+      "count": 3,
+      "literals": 3,
+      "tokens": [],
+      "members": [
+        "#e5e5e5",
+        "#ececec"
+      ]
+    },
+    {
+      "hex": "#0a9471",
+      "name": "teal-400",
+      "count": 2,
+      "literals": 2,
+      "tokens": [],
+      "members": [
+        "#0a9471"
+      ]
+    },
+    {
+      "hex": "#c6569d",
+      "name": "pink-400",
+      "count": 2,
+      "literals": 2,
+      "tokens": [],
+      "members": [
+        "#c6569d"
+      ]
+    },
+    {
+      "hex": "#d0f7ed",
+      "name": "teal-50",
+      "count": 2,
+      "literals": 2,
+      "tokens": [],
+      "members": [
+        "#d0f7ed"
+      ]
+    },
+    {
+      "hex": "#f7cde8",
+      "name": "pink-100",
+      "count": 2,
+      "literals": 2,
+      "tokens": [],
+      "members": [
+        "#f7cde8"
+      ]
+    },
+    {
+      "hex": "#57575a",
+      "name": "grey-550",
+      "count": 3,
+      "literals": 3,
+      "tokens": [],
+      "members": [
+        "#57575a",
+        "#555555"
+      ]
+    },
+    {
+      "hex": "#f5853b",
+      "name": "amber-250",
+      "count": 2,
+      "literals": 1,
+      "tokens": [
+        "kColorWarn"
+      ],
+      "members": [
+        "#f5853b"
+      ]
+    },
+    {
+      "hex": "#f4f5f6",
+      "name": "grey-50",
+      "count": 7,
+      "literals": 6,
+      "tokens": [
+        "grayBg"
+      ],
+      "members": [
+        "#f4f5f6",
+        "#eeeeee",
+        "#fdeeeb",
+        "#efeff2",
+        "#f7f7f7"
+      ]
+    },
+    {
+      "hex": "#888888",
+      "name": "grey-350",
+      "count": 2,
+      "literals": 2,
+      "tokens": [],
+      "members": [
+        "#888888"
+      ]
+    },
+    {
+      "hex": "#d74e4e",
+      "name": "orange-400",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#d74e4e"
+      ]
+    },
+    {
+      "hex": "#3f3f3f",
+      "name": "grey-650",
+      "count": 2,
+      "literals": 2,
+      "tokens": [],
+      "members": [
+        "#3f3f3f",
+        "#404040"
+      ]
+    },
+    {
+      "hex": "#470f2d",
+      "name": "pink-700",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#470f2d"
+      ]
+    },
+    {
+      "hex": "#00b6f0",
+      "name": "blue-250",
+      "count": 1,
+      "literals": 0,
+      "tokens": [
+        "idColor"
+      ],
+      "members": [
+        "#00b6f0"
+      ]
+    },
+    {
+      "hex": "#949494",
+      "name": "grey-350",
+      "count": 2,
+      "literals": 0,
+      "tokens": [
+        "darkGray",
+        "hoverBorder"
+      ],
+      "members": [
+        "#949494",
+        "#999999"
+      ]
+    },
+    {
+      "hex": "#21790b",
+      "name": "green-500",
+      "count": 1,
+      "literals": 0,
+      "tokens": [
+        "cmIdColor"
+      ],
+      "members": [
+        "#21790b"
+      ]
+    },
+    {
+      "hex": "#aaaaaa",
+      "name": "grey-250",
+      "count": 3,
+      "literals": 3,
+      "tokens": [],
+      "members": [
+        "#aaaaaa",
+        "#b1afaf",
+        "#a9a9a9"
+      ]
+    },
+    {
+      "hex": "#2d2e35",
+      "name": "grey-700",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#2d2e35"
+      ]
+    },
+    {
+      "hex": "#121212",
+      "name": "grey-800",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#121212"
+      ]
+    },
+    {
+      "hex": "#ad448e",
+      "name": "pink-450",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#ad448e"
+      ]
+    },
+    {
+      "hex": "#f95151",
+      "name": "orange-350",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#f95151"
+      ]
+    },
+    {
+      "hex": "#2ecd8b",
+      "name": "green-250",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#2ecd8b"
+      ]
+    },
+    {
+      "hex": "#2f65ba",
+      "name": "indigo-500",
+      "count": 1,
+      "literals": 0,
+      "tokens": [
+        "borderColor"
+      ],
+      "members": [
+        "#2f65ba"
+      ]
+    },
+    {
+      "hex": "#202020",
+      "name": "grey-750",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#202020"
+      ]
+    },
+    {
+      "hex": "#00bfe1",
+      "name": "blue-250",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#00bfe1"
+      ]
+    },
+    {
+      "hex": "#caf702",
+      "name": "lime-100",
+      "count": 1,
+      "literals": 0,
+      "tokens": [
+        "_kImageBorderColor"
+      ],
+      "members": [
+        "#caf702"
+      ]
+    },
+    {
+      "hex": "#c42b1c",
+      "name": "orange-450",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#c42b1c"
+      ]
+    },
+    {
+      "hex": "#a2cbf1",
+      "name": "blue-150",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#a2cbf1"
+      ]
+    },
+    {
+      "hex": "#707070",
+      "name": "grey-450",
+      "count": 2,
+      "literals": 2,
+      "tokens": [],
+      "members": [
+        "#707070",
+        "#757171"
+      ]
+    },
+    {
+      "hex": "#606060",
+      "name": "grey-500",
+      "count": 2,
+      "literals": 2,
+      "tokens": [],
+      "members": [
+        "#606060",
+        "#666666"
+      ]
+    },
+    {
+      "hex": "#1e4162",
+      "name": "blue-650",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#1e4162"
+      ]
+    },
+    {
+      "hex": "#0583ea",
+      "name": "blue-400",
+      "count": 1,
+      "literals": 0,
+      "tokens": [
+        "backgroundStartColor"
+      ],
+      "members": [
+        "#0583ea"
+      ]
+    },
+    {
+      "hex": "#0697ea",
+      "name": "blue-350",
+      "count": 1,
+      "literals": 0,
+      "tokens": [
+        "backgroundEndColor"
+      ],
+      "members": [
+        "#0697ea"
+      ]
+    },
+    {
+      "hex": "#85f6c7",
+      "name": "green-100",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#85f6c7"
+      ]
+    },
+    {
+      "hex": "#026802",
+      "name": "green-550",
+      "count": 1,
+      "literals": 1,
+      "tokens": [],
+      "members": [
+        "#026802"
+      ]
+    }
+  ],
+  "nearDuplicates": [
+    {
+      "a": "darkGray",
+      "b": "hoverBorder",
+      "aValue": "#949494",
+      "bValue": "#999999",
+      "distance": 1.6
+    },
+    {
+      "a": "primary",
+      "b": "sidebarColor",
+      "aValue": "#0071ff",
+      "bValue": "#0c6af6",
+      "distance": 2.1
+    },
+    {
+      "a": "accent",
+      "b": "sidebarColor",
+      "aValue": "#0071ff",
+      "bValue": "#0c6af6",
+      "distance": 2.1
+    },
+    {
+      "a": "accent50",
+      "b": "sidebarColor",
+      "aValue": "#0071ff77",
+      "bValue": "#0c6af6",
+      "distance": 2.1
+    },
+    {
+      "a": "accent80",
+      "b": "sidebarColor",
+      "aValue": "#0071ffaa",
+      "bValue": "#0c6af6",
+      "distance": 2.1
+    }
+  ],
+  "literals": [
+    {
+      "value": "#ffffff",
+      "count": 23,
+      "sites": [
+        "flutter/android/app/src/main/res/drawable/floating_window.xml:3",
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:1496",
+        "src/ui/cm.css:37",
+        "src/ui/cm.css:41",
+        "src/ui/cm.css:56"
+      ],
+      "token": "ic_launcher_background",
+      "distance": 0,
+      "name": "grey-50"
+    },
+    {
+      "value": "#808080",
+      "count": 14,
+      "sites": [
+        "src/ui/cm.css:29",
+        "src/ui/cm.css:242",
+        "src/ui/cm.css:260",
+        "src/ui/common.css:123",
+        "src/ui/common.css:124"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-400"
+    },
+    {
+      "value": "#dddddd",
+      "count": 9,
+      "sites": [
+        "flutter/lib/desktop/pages/desktop_home_page.dart:355",
+        "flutter/lib/desktop/pages/desktop_home_page.dart:370",
+        "flutter/lib/desktop/pages/port_forward_page.dart:149",
+        "src/ui/cm.css:89",
+        "src/ui/cm.css:289"
+      ],
+      "token": "border",
+      "distance": 5.2,
+      "name": "grey-100"
+    },
+    {
+      "value": "#000000",
+      "count": 8,
+      "sites": [
+        "src/ui/cm.css:238",
+        "src/ui/common.css:207",
+        "src/ui/common.css:232",
+        "src/ui/common.css:236",
+        "src/ui/file_transfer.css:268"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-950"
+    },
+    {
+      "value": "#24252b",
+      "count": 5,
+      "sites": [
+        "flutter/lib/common.dart:487",
+        "flutter/lib/common.dart:494",
+        "flutter/lib/common.dart:513",
+        "flutter/lib/common.dart:547",
+        "flutter/lib/common.dart:566"
+      ],
+      "token": "canvasColor",
+      "distance": 2.1,
+      "name": "grey-750"
+    },
+    {
+      "value": "#ffcc00",
+      "count": 4,
+      "sites": [
+        "flutter/lib/desktop/pages/desktop_setting_page.dart:1635",
+        "flutter/lib/desktop/pages/desktop_setting_page.dart:1687",
+        "flutter/lib/mobile/pages/settings_page.dart:423",
+        "flutter/lib/mobile/pages/settings_page.dart:440"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "yellow-150"
+    },
+    {
+      "value": "#ff0000",
+      "count": 4,
+      "sites": [
+        "src/ui/cm.css:173",
+        "src/ui/cm.css:254",
+        "src/ui/common.css:377",
+        "src/ui/common.css:476"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "orange-350"
+    },
+    {
+      "value": "#32bea6",
+      "count": 3,
+      "sites": [
+        "flutter/lib/common.dart:1320",
+        "flutter/lib/desktop/pages/connection_page.dart:124",
+        "src/ui/index.css:216"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "teal-300"
+    },
+    {
+      "value": "#e04f5f",
+      "count": 3,
+      "sites": [
+        "flutter/lib/common.dart:1323",
+        "flutter/lib/desktop/pages/connection_page.dart:125",
+        "src/ui/index.css:212"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "red-350"
+    },
+    {
+      "value": "#e242bc",
+      "count": 3,
+      "sites": [
+        "flutter/lib/desktop/pages/desktop_home_page.dart:633",
+        "flutter/lib/mobile/pages/server_page.dart:320",
+        "src/ui/index.css:344"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "pink-350"
+    },
+    {
+      "value": "#f4727c",
+      "count": 3,
+      "sites": [
+        "flutter/lib/desktop/pages/desktop_home_page.dart:634",
+        "flutter/lib/mobile/pages/server_page.dart:321",
+        "src/ui/index.css:344"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "red-300"
+    },
+    {
+      "value": "#008000",
+      "count": 3,
+      "sites": [
+        "src/ui/cm.css:67",
+        "src/ui/cm.css:150",
+        "src/ui/common.css:293"
+      ],
+      "token": "cmIdColor",
+      "distance": 2.4,
+      "name": "green-500"
+    },
+    {
+      "value": "#0000ff",
+      "count": 2,
+      "sites": [
+        "flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainService.kt:831",
+        "src/ui/cm.css:67"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "indigo-550"
+    },
+    {
+      "value": "#0071ff",
+      "count": 2,
+      "sites": [
+        "flutter/android/app/src/main/res/drawable/check_blue.xml:1",
+        "flutter/lib/desktop/pages/server_page.dart:466"
+      ],
+      "token": "primary",
+      "distance": 0,
+      "name": "indigo-400"
+    },
+    {
+      "value": "#00000000",
+      "count": 2,
+      "sites": [
+        "flutter/android/app/src/main/res/drawable/floating_window.xml:3",
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:90"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-950"
+    },
+    {
+      "value": "#1a1a1a",
+      "count": 2,
+      "sites": [
+        "flutter/android/app/src/main/res/drawable/floating_window.xml:5",
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:1483"
+      ],
+      "token": "canvasColor",
+      "distance": 3,
+      "name": "grey-800"
+    },
+    {
+      "value": "#bbbbbb",
+      "count": 2,
+      "sites": [
+        "flutter/lib/common.dart:172",
+        "src/ui/common.css:121"
+      ],
+      "token": "border",
+      "distance": 5.3,
+      "name": "grey-200"
+    },
+    {
+      "value": "#e5e5e5",
+      "count": 2,
+      "sites": [
+        "flutter/lib/common.dart:174",
+        "flutter/lib/common.dart:186"
+      ],
+      "token": "grayBg",
+      "distance": 3.1,
+      "name": "grey-100"
+    },
+    {
+      "value": "#18191e",
+      "count": 2,
+      "sites": [
+        "flutter/lib/common.dart:476",
+        "flutter/lib/common.dart:477"
+      ],
+      "token": "canvasColor",
+      "distance": 3.5,
+      "name": "grey-800"
+    },
+    {
+      "value": "#2c8cff",
+      "count": 2,
+      "sites": [
+        "flutter/lib/common.dart:1325",
+        "flutter/lib/desktop/pages/desktop_setting_page.dart:2715"
+      ],
+      "token": "button",
+      "distance": 0,
+      "name": "indigo-350"
+    },
+    {
+      "value": "#0a9471",
+      "count": 2,
+      "sites": [
+        "flutter/lib/common/widgets/dialog.dart:167",
+        "flutter/lib/desktop/pages/desktop_home_page.dart:1080"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "teal-400"
+    },
+    {
+      "value": "#c6569d",
+      "count": 2,
+      "sites": [
+        "flutter/lib/common/widgets/dialog.dart:168",
+        "flutter/lib/desktop/pages/desktop_home_page.dart:1081"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "pink-400"
+    },
+    {
+      "value": "#d0f7ed",
+      "count": 2,
+      "sites": [
+        "flutter/lib/common/widgets/dialog.dart:171",
+        "flutter/lib/desktop/pages/desktop_home_page.dart:1084"
+      ],
+      "token": "grayBg",
+      "distance": 4.4,
+      "name": "teal-50"
+    },
+    {
+      "value": "#f7cde8",
+      "count": 2,
+      "sites": [
+        "flutter/lib/common/widgets/dialog.dart:172",
+        "flutter/lib/desktop/pages/desktop_home_page.dart:1085"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "pink-100"
+    },
+    {
+      "value": "#57575a",
+      "count": 2,
+      "sites": [
+        "flutter/lib/common/widgets/dialog.dart:1260",
+        "flutter/lib/desktop/pages/install_page.dart:219"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-550"
+    },
+    {
+      "value": "#f4f5f6",
+      "count": 2,
+      "sites": [
+        "flutter/lib/desktop/pages/port_forward_page.dart:266",
+        "src/ui/file_transfer.css:82"
+      ],
+      "token": "grayBg",
+      "distance": 1.7,
+      "name": "grey-50"
+    },
+    {
+      "value": "#eeeeee",
+      "count": 2,
+      "sites": [
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:1485",
+        "src/ui/index.css:250"
+      ],
+      "token": "grayBg",
+      "distance": 0.6,
+      "name": "grey-50"
+    },
+    {
+      "value": "#c0c0c0",
+      "count": 2,
+      "sites": [
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:1494",
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:1495"
+      ],
+      "token": "border",
+      "distance": 3.7,
+      "name": "grey-200"
+    },
+    {
+      "value": "#d9d9d9",
+      "count": 2,
+      "sites": [
+        "src/ui/header.css:56",
+        "src/ui/header.css:61"
+      ],
+      "token": "border",
+      "distance": 4,
+      "name": "grey-100"
+    },
+    {
+      "value": "#888888",
+      "count": 2,
+      "sites": [
+        "src/ui/index.css:429",
+        "src/ui/index.css:434"
+      ],
+      "token": "darkGray",
+      "distance": 4,
+      "name": "grey-350"
+    },
+    {
+      "value": "#d74e4e",
+      "count": 1,
+      "sites": [
+        "flutter/android/app/src/main/res/drawable/close_red.xml:1"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "orange-400"
+    },
+    {
+      "value": "#cccccc",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:171"
+      ],
+      "token": "border",
+      "distance": 0,
+      "name": "grey-150"
+    },
+    {
+      "value": "#fdeeeb",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:177"
+      ],
+      "token": "grayBg",
+      "distance": 2,
+      "name": "grey-50"
+    },
+    {
+      "value": "#555555",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:185"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-550"
+    },
+    {
+      "value": "#3f3f3f",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:188"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-650"
+    },
+    {
+      "value": "#470f2d",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:191"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "pink-700"
+    },
+    {
+      "value": "#e0e0e0",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:377"
+      ],
+      "token": "grayBg",
+      "distance": 4.6,
+      "name": "grey-100"
+    },
+    {
+      "value": "#aaaaaa",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:412"
+      ],
+      "token": "hoverBorder",
+      "distance": 5.5,
+      "name": "grey-250"
+    },
+    {
+      "value": "#ececec",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:462"
+      ],
+      "token": "grayBg",
+      "distance": 1.1,
+      "name": "grey-50"
+    },
+    {
+      "value": "#2d2e35",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:475"
+      ],
+      "token": "canvasColor",
+      "distance": 5.7,
+      "name": "grey-700"
+    },
+    {
+      "value": "#121212",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:562"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-800"
+    },
+    {
+      "value": "#ad448e",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:1317"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "pink-450"
+    },
+    {
+      "value": "#f95151",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common.dart:3338"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "orange-350"
+    },
+    {
+      "value": "#2ecd8b",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common/widgets/chat_page.dart:61"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "green-250"
+    },
+    {
+      "value": "#d2d2d2",
+      "count": 1,
+      "sites": [
+        "flutter/lib/common/widgets/overlay.dart:571"
+      ],
+      "token": "border",
+      "distance": 1.9,
+      "name": "grey-150"
+    },
+    {
+      "value": "#007f00",
+      "count": 1,
+      "sites": [
+        "flutter/lib/desktop/pages/port_forward_page.dart:138"
+      ],
+      "token": "cmIdColor",
+      "distance": 2.1,
+      "name": "green-500"
+    },
+    {
+      "value": "#202020",
+      "count": 1,
+      "sites": [
+        "flutter/lib/desktop/pages/port_forward_page.dart:265"
+      ],
+      "token": "canvasColor",
+      "distance": 0.4,
+      "name": "grey-750"
+    },
+    {
+      "value": "#00bfe1",
+      "count": 1,
+      "sites": [
+        "flutter/lib/desktop/pages/server_page.dart:465"
+      ],
+      "token": "idColor",
+      "distance": 3.8,
+      "name": "blue-250"
+    },
+    {
+      "value": "#b1afaf",
+      "count": 1,
+      "sites": [
+        "flutter/lib/desktop/widgets/dragable_divider.dart:14"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-250"
+    },
+    {
+      "value": "#c42b1c",
+      "count": 1,
+      "sites": [
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:1304"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "orange-450"
+    },
+    {
+      "value": "#a2cbf1",
+      "count": 1,
+      "sites": [
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:1480"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "blue-150"
+    },
+    {
+      "value": "#707070",
+      "count": 1,
+      "sites": [
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:1482"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-450"
+    },
+    {
+      "value": "#606060",
+      "count": 1,
+      "sites": [
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:1484"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-500"
+    },
+    {
+      "value": "#1e4162",
+      "count": 1,
+      "sites": [
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:1492"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "blue-650"
+    },
+    {
+      "value": "#404040",
+      "count": 1,
+      "sites": [
+        "flutter/lib/desktop/widgets/tabbar_widget.dart:1497"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-650"
+    },
+    {
+      "value": "#85f6c7",
+      "count": 1,
+      "sites": [
+        "flutter/lib/mobile/pages/home_page.dart:144"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "green-100"
+    },
+    {
+      "value": "#000000aa",
+      "count": 1,
+      "sites": [
+        "flutter/lib/mobile/pages/remote_page.dart:1212"
+      ],
+      "token": null,
+      "distance": null,
+      "name": "grey-950"
+    },
+    {
+      "value": "#026802",
+      "count": 1,
+      "sites": [
+        "src/ui/cm.css:154"
+      ],
+      "token": "cmIdColor",
+      "distance": 5.7,
+      "name": "green-550"
+    },
+    {
+      "value": "#e4e4e4",
+      "count": 1,
+      "sites": [
+        "src/ui/common.css:170"
+      ],
+      "token": "grayBg",
+      "distance": 3.4,
+      "name": "grey-100"
+    },
+    {
+      "value": "#d1d1d1",
+      "count": 1,
+      "sites": [
+        "src/ui/common.css:170"
+      ],
+      "token": "border",
+      "distance": 1.5,
+      "name": "grey-150"
+    }
+  ],
+  "scales": {
+    "space": {
+      "declared": [],
+      "scale": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        16
+      ],
+      "source": "inferred",
+      "literals": 479,
+      "distinct": 52,
+      "histogram": [
+        {
+          "value": 8,
+          "count": 104
+        },
+        {
+          "value": 12,
+          "count": 44
+        },
+        {
+          "value": 16,
+          "count": 40
+        },
+        {
+          "value": 5,
+          "count": 39
+        },
+        {
+          "value": 4,
+          "count": 39
+        },
+        {
+          "value": 10,
+          "count": 34
+        },
+        {
+          "value": 6,
+          "count": 30
+        },
+        {
+          "value": 2,
+          "count": 22
+        },
+        {
+          "value": 3,
+          "count": 18
+        },
+        {
+          "value": 20,
+          "count": 14
+        },
+        {
+          "value": 1,
+          "count": 9
+        },
+        {
+          "value": 15,
+          "count": 8
+        },
+        {
+          "value": 30,
+          "count": 5
+        },
+        {
+          "value": 24,
+          "count": 5
+        },
+        {
+          "value": 14,
+          "count": 5
+        },
+        {
+          "value": 13,
+          "count": 4
+        }
+      ],
+      "offScale": 176,
+      "offSites": [
+        {
+          "site": "flutter/lib/common.dart:345",
+          "raw": "3"
+        },
+        {
+          "site": "flutter/lib/common.dart:642",
+          "raw": "10.0"
+        },
+        {
+          "site": "flutter/lib/common.dart:916",
+          "raw": "30"
+        },
+        {
+          "site": "flutter/lib/common.dart:1040",
+          "raw": "5"
+        },
+        {
+          "site": "flutter/lib/common/widgets/address_book.dart:279",
+          "raw": "10"
+        },
+        {
+          "site": "flutter/lib/common/widgets/address_book.dart:792",
+          "raw": "6.0"
+        },
+        {
+          "site": "flutter/lib/common/widgets/autocomplete.dart:310",
+          "raw": "5"
+        },
+        {
+          "site": "flutter/lib/common/widgets/autocomplete.dart:310",
+          "raw": "5"
+        }
+      ]
+    },
+    "radius": {
+      "declared": [],
+      "scale": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10,
+        15,
+        16
+      ],
+      "source": "inferred",
+      "literals": 97,
+      "distinct": 17,
+      "histogram": [
+        {
+          "value": 8,
+          "count": 21
+        },
+        {
+          "value": 5,
+          "count": 10
+        },
+        {
+          "value": 6,
+          "count": 10
+        },
+        {
+          "value": 4,
+          "count": 8
+        },
+        {
+          "value": 10,
+          "count": 8
+        },
+        {
+          "value": 15,
+          "count": 7
+        },
+        {
+          "value": 16,
+          "count": 7
+        },
+        {
+          "value": 2,
+          "count": 5
+        },
+        {
+          "value": 18,
+          "count": 4
+        },
+        {
+          "value": 20,
+          "count": 3
+        },
+        {
+          "value": 12,
+          "count": 3
+        },
+        {
+          "value": 13,
+          "count": 3
+        },
+        {
+          "value": 14,
+          "count": 2
+        },
+        {
+          "value": 22,
+          "count": 2
+        },
+        {
+          "value": 40,
+          "count": 2
+        },
+        {
+          "value": 999,
+          "count": 1
+        }
+      ],
+      "offScale": 48,
+      "offSites": [
+        {
+          "site": "flutter/lib/common.dart:269",
+          "raw": "5"
+        },
+        {
+          "site": "flutter/lib/common.dart:289",
+          "raw": "5"
+        },
+        {
+          "site": "flutter/lib/common.dart:386",
+          "raw": "18.0"
+        },
+        {
+          "site": "flutter/lib/common.dart:426",
+          "raw": "18.0"
+        },
+        {
+          "site": "flutter/lib/common.dart:484",
+          "raw": "18.0"
+        },
+        {
+          "site": "flutter/lib/common.dart:529",
+          "raw": "18.0"
+        },
+        {
+          "site": "flutter/lib/common/widgets/address_book.dart:120",
+          "raw": "6"
+        },
+        {
+          "site": "flutter/lib/common/widgets/chat_page.dart:119",
+          "raw": "10.0"
+        }
+      ]
+    },
+    "size": {
+      "declared": [],
+      "scale": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        20
+      ],
+      "source": "inferred",
+      "literals": 154,
+      "distinct": 23,
+      "histogram": [
+        {
+          "value": 12,
+          "count": 36
+        },
+        {
+          "value": 16,
+          "count": 19
+        },
+        {
+          "value": 14,
+          "count": 18
+        },
+        {
+          "value": 15,
+          "count": 15
+        },
+        {
+          "value": 13,
+          "count": 11
+        },
+        {
+          "value": 11,
+          "count": 9
+        },
+        {
+          "value": 18,
+          "count": 5
+        },
+        {
+          "value": 20,
+          "count": 5
+        },
+        {
+          "value": 10,
+          "count": 5
+        },
+        {
+          "value": 19.2,
+          "count": 5
+        },
+        {
+          "value": 21,
+          "count": 3
+        },
+        {
+          "value": 9,
+          "count": 3
+        },
+        {
+          "value": 22,
+          "count": 3
+        },
+        {
+          "value": 24,
+          "count": 3
+        },
+        {
+          "value": 14.4,
+          "count": 3
+        },
+        {
+          "value": 19,
+          "count": 2
+        }
+      ],
+      "offScale": 11,
+      "offSites": [
+        {
+          "site": "src/ui/common.css:149",
+          "raw": "1.2em"
+        },
+        {
+          "site": "src/ui/common.css:153",
+          "raw": "1.2em"
+        },
+        {
+          "site": "src/ui/common.css:480",
+          "raw": "1.2em"
+        },
+        {
+          "site": "src/ui/file_transfer.css:113",
+          "raw": "0.9em"
+        },
+        {
+          "site": "src/ui/file_transfer.css:253",
+          "raw": "1.2em"
+        },
+        {
+          "site": "src/ui/index.css:16",
+          "raw": "1.4em"
+        },
+        {
+          "site": "src/ui/index.css:26",
+          "raw": "0.9em"
+        },
+        {
+          "site": "src/ui/index.css:253",
+          "raw": "0.8em"
+        }
+      ]
+    }
+  },
+  "fonts": [
+    {
+      "family": "WorkSans",
+      "count": 3,
+      "declared": false,
+      "sites": [
+        "flutter/lib/common/widgets/overlay.dart:89",
+        "flutter/lib/desktop/pages/connection_page.dart:458",
+        "flutter/lib/mobile/pages/connection_page.dart:234"
+      ]
+    },
+    {
+      "family": "monospace",
+      "count": 1,
+      "declared": false,
+      "sites": [
+        "flutter/lib/desktop/pages/desktop_setting_page.dart:3540"
+      ]
+    },
+    {
+      "family": "Consolas",
+      "count": 1,
+      "declared": false,
+      "sites": [
+        "src/ui/common.css:148"
+      ]
+    }
+  ],
+  "themes": {
+    "marks": [
+      {
+        "mark": "flutter-dark",
+        "files": 8,
+        "sample": "flutter/lib/common.dart"
+      }
+    ],
+    "themedTokens": 0,
+    "modes": [
+      "light",
+      "dark"
+    ]
+  },
+  "contrast": [],
+  "inline": 0,
+  "inlineSites": [],
+  "cli": null,
+  "census": {
+    "components": 3,
+    "rules": 305,
+    "duplicates": 0,
+    "duplicateSites": [],
+    "inline": 2,
+    "inlineSites": [
+      "src/ui/remote.html:33",
+      "src/ui/remote.html:34"
+    ]
+  },
+  "parts": {
+    "total": 191,
+    "counts": {
+      "android view": 1,
+      "Flutter widget": 187,
+      "page": 3
+    },
+    "list": [
+      {
+        "kind": "android view",
+        "name": "FloatingWindowService",
+        "base": "View",
+        "file": "flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/FloatingWindowService.kt",
+        "line": 32
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "CustomAlertDialog",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common.dart",
+        "line": 1062
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "AccessibilityListener",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common.dart",
+        "line": 1476
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_CountDownButton",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common.dart",
+        "line": 3566
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ComboBox",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common.dart",
+        "line": 3728
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_Logo",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common.dart",
+        "line": 3853
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "AddressBook",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/address_book.dart",
+        "line": 28
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "AddressBookTag",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/address_book.dart",
+        "line": 752
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "AnimatedRotationWidget",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/animated_rotation_widget.dart",
+        "line": 4
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ApiServerWarning",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/api_server_warning.dart",
+        "line": 23
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "AudioInput",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/audio_input.dart",
+        "line": 11
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "AutocompletePeerTile",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/autocomplete.dart",
+        "line": 276
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ChatPage",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/chat_page.dart",
+        "line": 15
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PasswordStrengthIndicator",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/custom_password.dart",
+        "line": 72
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DialogTextField",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/dialog.dart",
+        "line": 504
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ValidationField",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/dialog.dart",
+        "line": 583
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DialogVerificationCodeField",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/dialog.dart",
+        "line": 728
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PasswordWidget",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/dialog.dart",
+        "line": 824
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "KeyboardShortcutsPageBody",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/keyboard_shortcuts/page_body.dart",
+        "line": 48
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "InfoTooltipIcon",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/keyboard_shortcuts/page_body.dart",
+        "line": 459
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_RecordingDialog",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/keyboard_shortcuts/recording_dialog.dart",
+        "line": 60
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_IconOP",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/login.dart",
+        "line": 61
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ButtonOP",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/login.dart",
+        "line": 91
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "WidgetOP",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/login.dart",
+        "line": 253
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "LoginWidgetOP",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/login.dart",
+        "line": 581
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "LoginWidgetUserPass",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/login.dart",
+        "line": 632
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "MyGroup",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/my_group.dart",
+        "line": 14
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "OidcAuthStatus",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/oidc_auth_status.dart",
+        "line": 13
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_OidcAuthFallback",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/oidc_auth_status.dart",
+        "line": 52
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DraggableChatWindow",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/overlay.dart",
+        "line": 15
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "CustomAppBar",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/overlay.dart",
+        "line": 155
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DraggableMobileActions",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/overlay.dart",
+        "line": 173
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "Draggable",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/overlay.dart",
+        "line": 336
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "IOSDraggable",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/overlay.dart",
+        "line": 455
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "QualityMonitor",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/overlay.dart",
+        "line": 561
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "BlockableOverlay",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/overlay.dart",
+        "line": 645
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_PeerCard",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/peer_card.dart",
+        "line": 29
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "BasePeerCard",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/peer_card.dart",
+        "line": 540
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PeerTabPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/peer_tab_page.dart",
+        "line": 29
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PeerSearchBar",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/peer_tab_page.dart",
+        "line": 687
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PeerViewDropdown",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/peer_tab_page.dart",
+        "line": 797
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PeerSortDropdown",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/peer_tab_page.dart",
+        "line": 890
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "RefreshWidget",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/peer_tab_page.dart",
+        "line": 967
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PullDownMenuEntryImpl",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/peer_tab_page.dart",
+        "line": 1058
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_PeersView",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/peers_view.dart",
+        "line": 70
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "BasePeersView",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/peers_view.dart",
+        "line": 413
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "RawKeyFocusScope",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/remote_input.dart",
+        "line": 16
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "RawTouchGestureDetectorRegion",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/remote_input.dart",
+        "line": 61
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "RawPointerMouseRegion",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/remote_input.dart",
+        "line": 595
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "CameraRawPointerMouseRegion",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/remote_input.dart",
+        "line": 643
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ResizablePanelRow",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/common/widgets/resizable_side_panel.dart",
+        "line": 12
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ResizableSidePanel",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/resizable_side_panel.dart",
+        "line": 35
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "TrackpadSpeedWidget",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/common/widgets/setting_widgets.dart",
+        "line": 279
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "OnlineStatusWidget",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/connection_page.dart",
+        "line": 24
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ConnectionPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/connection_page.dart",
+        "line": 191
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopHomePage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_home_page.dart",
+        "line": 29
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopKeyboardShortcutsPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_keyboard_shortcuts_page.dart",
+        "line": 26
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopSettingPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 65
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_General",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 400
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_Safety",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 1050
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_Network",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 1843
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_Display",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 2059
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_Account",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 2354
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_Checkbox",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 2447
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_Printer",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 2498
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_About",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 2645
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "WaylandCard",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 2908
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_CountDownButton",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 3221
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_ShortcutsConfigureRow",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 3285
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_McpConnectionInfo",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "line": 3492
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopTabPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/desktop_tab_page.dart",
+        "line": 15
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "FileManagerPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/file_manager_page.dart",
+        "line": 54
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "FileManagerView",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/file_manager_page.dart",
+        "line": 427
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "FileManagerTabPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/file_manager_tab_page.dart",
+        "line": 17
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "InstallPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/install_page.dart",
+        "line": 15
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_InstallPageBody",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/install_page.dart",
+        "line": 57
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PortForwardPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/port_forward_page.dart",
+        "line": 27
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PortForwardTabPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/port_forward_tab_page.dart",
+        "line": 13
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "RemotePage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/remote_page.dart",
+        "line": 37
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_ViewStyleUpdater",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/remote_page.dart",
+        "line": 1039
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ImagePaint",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/remote_page.dart",
+        "line": 1096
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "CursorPaint",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/pages/remote_page.dart",
+        "line": 1466
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ConnectionTabPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/remote_tab_page.dart",
+        "line": 34
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_RelativeMouseModeHint",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/pages/remote_tab_page.dart",
+        "line": 577
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopServerPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/server_page.dart",
+        "line": 33
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ConnectionManager",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/server_page.dart",
+        "line": 119
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_AppIcon",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/pages/server_page.dart",
+        "line": 388
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_CloseButton",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/pages/server_page.dart",
+        "line": 400
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_CmHeader",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/server_page.dart",
+        "line": 419
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_PrivilegeBoard",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/server_page.dart",
+        "line": 616
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_CmControlPanel",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/pages/server_page.dart",
+        "line": 868
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_FileTransferLogPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/server_page.dart",
+        "line": 1250
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "TerminalPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/terminal_page.dart",
+        "line": 11
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "TerminalTabPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/terminal_tab_page.dart",
+        "line": 31
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ViewCameraPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/view_camera_page.dart",
+        "line": 32
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ImagePaint",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/view_camera_page.dart",
+        "line": 490
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ViewCameraTabPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/pages/view_camera_tab_page.dart",
+        "line": 33
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopFileTransferScreen",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/screen/desktop_file_transfer_screen.dart",
+        "line": 7
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopPortForwardScreen",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/screen/desktop_port_forward_screen.dart",
+        "line": 7
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopRemoteScreen",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/screen/desktop_remote_screen.dart",
+        "line": 9
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopTerminalScreen",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/screen/desktop_terminal_screen.dart",
+        "line": 7
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopViewCameraScreen",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/screen/desktop_view_camera_screen.dart",
+        "line": 9
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "Button",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/button.dart",
+        "line": 7
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "FixedWidthButton",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/button.dart",
+        "line": 87
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DraggableDivider",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/dragable_divider.dart",
+        "line": 3
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "InstallDirectoryWarning",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/install_directory_confirmation.dart",
+        "line": 58
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_KBImage",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/kb_layout_type_chooser.dart",
+        "line": 25
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_KBChooser",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/kb_layout_type_chooser.dart",
+        "line": 66
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "KBLayoutTypeChooser",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/kb_layout_type_chooser.dart",
+        "line": 123
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ListSearchActionListener",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/list_search_action_listener.dart",
+        "line": 4
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "MenuButton",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/menu_button.dart",
+        "line": 3
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "RefreshWrapper",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/refresh_wrapper.dart",
+        "line": 6
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "RemoteToolbar",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 440
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_PinMenu",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 940
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_MobileActionMenu",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 961
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_MainMonitorSwitchButton",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 1012
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_MonitorMenu",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 1065
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_ControlMenu",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 1307
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_DisplayMenu",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 1719
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_CustomScaleMenuControls",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 2052
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_ResolutionsMenu",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 2224
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_KeyboardMenu",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 2553
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_ChatMenu",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 2830
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_VoiceCallMenu",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 2905
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_RecordMenu",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 2985
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_CloseMenu",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 3013
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_IconMenuButton",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 3036
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_IconSubmenuButton",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 3117
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_SubmenuButton",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 3196
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "MenuButton",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 3219
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "CkbMenuButton",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 3249
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_DraggableShowHide",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 3317
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "EdgeThicknessControl",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 3711
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_MinimizedMonitorSwitchButton",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/remote_toolbar.dart",
+        "line": 3764
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopTab",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/tabbar_widget.dart",
+        "line": 238
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "WindowActionPanel",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/tabbar_widget.dart",
+        "line": 717
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_ListView",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/tabbar_widget.dart",
+        "line": 939
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_Tab",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/tabbar_widget.dart",
+        "line": 1044
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_CloseButton",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/tabbar_widget.dart",
+        "line": 1232
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ActionIcon",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/tabbar_widget.dart",
+        "line": 1270
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "AddButton",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/tabbar_widget.dart",
+        "line": 1333
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_TabDropDownButton",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/tabbar_widget.dart",
+        "line": 1349
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "DesktopTitleBar",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/desktop/widgets/titlebar_widget.dart",
+        "line": 7
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "UpdateProgress",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/desktop/widgets/update_progress.dart",
+        "line": 106
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "App",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/main.dart",
+        "line": 427
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "AgentControlBanner",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mcp/mcp_remote_window.dart",
+        "line": 209
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ConnectionPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/connection_page.dart",
+        "line": 22
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "FileManagerPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/file_manager_page.dart",
+        "line": 15
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "FileManagerView",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/file_manager_page.dart",
+        "line": 716
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "BottomSheetBody",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/file_manager_page.dart",
+        "line": 999
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "HomePage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/home_page.dart",
+        "line": 18
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "WebHomePage",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/home_page.dart",
+        "line": 157
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "MobileKeyboardShortcutsPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/mobile_keyboard_shortcuts_page.dart",
+        "line": 26
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_PhysicalKeyboardHintBanner",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/mobile_keyboard_shortcuts_page.dart",
+        "line": 66
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "RemotePage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/remote_page.dart",
+        "line": 70
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "KeyHelpTools",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/remote_page.dart",
+        "line": 1003
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ImagePaint",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/remote_page.dart",
+        "line": 1227
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "CursorPaint",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/remote_page.dart",
+        "line": 1250
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ScanPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/scan_page.dart",
+        "line": 14
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ServerPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/server_page.dart",
+        "line": 19
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_DropDownAction",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/server_page.dart",
+        "line": 38
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ServiceNotRunningNotification",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/server_page.dart",
+        "line": 231
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ScamWarningDialog",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/server_page.dart",
+        "line": 266
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ServerInfo",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/server_page.dart",
+        "line": 458
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PermissionChecker",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/server_page.dart",
+        "line": 569
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PermissionRow",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/server_page.dart",
+        "line": 697
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ConnectionManager",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/server_page.dart",
+        "line": 722
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "PaddingCard",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/server_page.dart",
+        "line": 861
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ClientInfo",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/server_page.dart",
+        "line": 908
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "SettingsPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/settings_page.dart",
+        "line": 27
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ScanButton",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/settings_page.dart",
+        "line": 1231
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_DisplayPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/settings_page.dart",
+        "line": 1248
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "_ManageTrustedDevices",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/settings_page.dart",
+        "line": 1364
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "TerminalPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/terminal_page.dart",
+        "line": 66
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ViewCameraPage",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/pages/view_camera_page.dart",
+        "line": 39
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "ImagePaint",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/pages/view_camera_page.dart",
+        "line": 574
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "MobileCustomScaleControls",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/widgets/custom_scale_widget.dart",
+        "line": 6
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "FloatingMouse",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/widgets/floating_mouse.dart",
+        "line": 30
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "MouseBody",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/widgets/floating_mouse.dart",
+        "line": 743
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "CursorPaint",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/widgets/floating_mouse.dart",
+        "line": 1189
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "FloatingMouseWidgets",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/widgets/floating_mouse_widgets.dart",
+        "line": 44
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "FloatingWheel",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/widgets/floating_mouse_widgets.dart",
+        "line": 115
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "FloatingLeftRightButton",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/widgets/floating_mouse_widgets.dart",
+        "line": 366
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "VirtualJoystick",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/widgets/floating_mouse_widgets.dart",
+        "line": 726
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "GestureHelp",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/mobile/widgets/gesture_help.dart",
+        "line": 39
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "GestureInfo",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/mobile/widgets/gesture_help.dart",
+        "line": 353
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "TerminalMouseInteraction",
+        "base": "StatefulWidget",
+        "file": "flutter/lib/models/terminal_mouse_handler.dart",
+        "line": 17
+      },
+      {
+        "kind": "Flutter widget",
+        "name": "WebSettingsPage",
+        "base": "StatelessWidget",
+        "file": "flutter/lib/web/settings_page.dart",
+        "line": 4
+      },
+      {
+        "kind": "page",
+        "name": "chatbox",
+        "base": null,
+        "file": "src/ui/chatbox.html",
+        "line": 1
+      },
+      {
+        "kind": "page",
+        "name": "cm",
+        "base": null,
+        "file": "src/ui/cm.html",
+        "line": 1
+      },
+      {
+        "kind": "page",
+        "name": "remote",
+        "base": null,
+        "file": "src/ui/remote.html",
+        "line": 1
+      }
+    ]
+  },
+  "assets": [
+    {
+      "kind": "vector",
+      "count": 59,
+      "sample": [
+        "flutter/assets/actions.svg",
+        "flutter/assets/actions_mobile.svg",
+        "flutter/assets/android.svg",
+        "flutter/assets/arrow.svg"
+      ]
+    },
+    {
+      "kind": "icon",
+      "count": 41,
+      "sample": [
+        "fastlane/metadata/android/en-US/images/icon.png",
+        "flutter/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+        "flutter/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+        "flutter/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png"
+      ]
+    },
+    {
+      "kind": "image",
+      "count": 25,
+      "sample": [
+        "fastlane/metadata/android/en-US/images/phoneScreenshots/1.png",
+        "fastlane/metadata/android/en-US/images/phoneScreenshots/2.png",
+        "fastlane/metadata/android/en-US/images/phoneScreenshots/3.png",
+        "fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"
+      ]
+    },
+    {
+      "kind": "font",
+      "count": 6,
+      "sample": [
+        "flutter/assets/address_book.ttf",
+        "flutter/assets/device_group.ttf",
+        "flutter/assets/gestures.ttf",
+        "flutter/assets/more.ttf"
+      ]
+    },
+    {
+      "kind": "image set",
+      "count": 1,
+      "sample": [
+        "flutter/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json"
+      ]
+    }
+  ],
+  "identity": {
+    "name": "rustdesk",
+    "source": "Cargo.toml",
+    "themeColour": null,
+    "marks": [
+      {
+        "file": "res/logo-header.svg",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWw6c3BhY2U9InByZXNlcnZlIiB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIyODYuNiIgc3R5bGU9ImNsaXAtcnVsZTpldmVub2RkO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZS1saW5lam9pbjpyb3VuZDtzdHJva2UtbWl0ZXJsaW1pdDoxLjQxNDIwOTk2Ij48cGF0aCBkPSJNMCAwaDEwMDB2Mjg2LjZIMHoiIHN0eWxlPSJvcGFjaXR5OjE7ZmlsbDojZTVlNWU1O2ZpbGwtb3BhY2l0eToxO2ZpbGwtcnVsZTpldmVub2RkO3N0cm9rZTpub25lO3N0cm9rZS13aWR0aDouMTQyOTQ3NjlweDtzdHJva2UtbGluZWNhcDpidXR0O3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDo0O3N0cm9rZS1kYXNoYXJyYXk6bm9uZTtzdHJva2UtZGFzaG9mZnNldDowO3N0cm9rZS1vcGFjaXR5OjE7bWFya2VyOm5vbmUiLz48ZGVmcz48bGluZWFyR3JhZGllbnQgeGxpbms6aHJlZj0iI2EiIGlkPSJjIiB4MT0iLjEiIHgyPSIuOCIgeTE9Ii45IiB5Mj0iLjIiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoOTQuMDAxNzMgMCAwIDkzLjk5NzY4IDQ1MyA1Mi4yKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiLz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIuMSIgeDI9Ii44IiB5MT0iLjkiIHkyPSIuMiIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgyNi4zMDEgMCAwIDI2LjMzMSA5MC43IDkxMS44KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwNGJhNiIgc3R5bGU9InN0b3AtY29sb3I6IzAwNzFmZjtzdG9wLW9wYWNpdHk6MSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwYmZlMSIgc3R5bGU9InN0b3AtY29sb3I6IzAwYmZlMTtzdG9wLW9wYWNpdHk6MSIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9ImIiIGQ9Ik00MTIuOCAxNTQuMmgyNDdWMjA0aC0yNDd6Ii8+PC9kZWZzPjxnIHN0eWxlPSJjbGlwLXJ1bGU6ZXZlbm9kZDtmaWxsLXJ1bGU6ZXZlbm9kZDtzdHJva2UtbGluZWpvaW46cm91bmQ7c3Ryb2tlLW1pdGVybGltaXQ6MS40MTQyMSI+PGcgc3R5bGU9ImZvbnQtc2l6ZTo0MHB4O2xpbmUtaGVpZ2h0OjEuMjU7d2hpdGUtc3BhY2U6cHJlO3NoYXBlLWluc2lkZTp1cmwoI2IpO2ZpbGw6IzAwNzFmZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIwIDI4LjcpIj48cGF0aCBkPSJNNDM4LjQgMTg3LjRxLjUuNy41IDEuNCAwIC45LS44IDEuNS0uNy42LTEuNy42LS42IDAtMS4yLS4zdC0xLS45bC01LjMtOHEtLjgtMS40LTEuNy0xLjktMS0uNS0yLjQtLjVINDIxdjlxMCAxLjItLjcgMS45LS42LjctMS44LjctMS4yIDAtMS45LS43dC0uNy0yVjE2NXEwLTEuMi43LTEuOC43LS43IDEuOC0uN2gxMHE0LjggMCA3LjMgMi4yIDIuNSAyLjEgMi41IDYuMSAwIDMuMy0xLjkgNS40LTEuOCAyLjEtNS4yIDIuNyAxLjIuMyAyIDEgMSAuNyAxLjggMnptLTEwLjgtMTJxMyAwIDQuMy0xLjEgMS4zLTEuMiAxLjMtMy40IDAtMi40LTEuMy0zLjQtMS40LTEtNC4zLTFoLTYuN3Y4Ljh6bTI3LjcgMTUuNnEtNS44IDAtOC44LTMtMy0zLTMtOC44di0xNC40cTAtMS4yLjctMS45LjYtLjcgMS44LS43IDEuMiAwIDEuOC43LjcuNy43IDEuOXYxNC43cTAgMy42IDEuNyA1LjUgMS44IDEuOSA1IDEuOSAzLjQgMCA1LTIgMS44LTEuOCAxLjgtNS40di0xNC43cTAtMS4yLjctMS45dDEuOC0uN3ExLjIgMCAxLjkuNy42LjcuNiAxLjl2MTQuNHEwIDUuNy0zIDguOC0zIDMtOC43IDN6bTI3LjQgMHEtMyAwLTUuOC0uOC0yLjctLjktNC41LTIuMy0uOS0uNi0uOS0xLjkgMC0uOC41LTEuNC41LS43IDEuMi0uN3QxLjYuNnExLjggMS4yIDMuNiAxLjggMiAuNiA0LjIuNiAzIDAgNC41LTF0MS41LTNxMC0xLjYtMS40LTIuNC0xLjUtLjgtNC45LTEuNi0zLjUtLjctNS43LTEuN3QtMy4zLTIuNnEtMS4xLTEuNS0xLjEtNCAwLTIuNCAxLjQtNC40IDEuNC0yIDMuOC0zIDIuNi0xLjEgNS43LTEuMSA1LjcgMCA5LjMgMyAuNS40LjcuOS4zLjQuMyAxIDAgLjktLjYgMS41LS40LjYtMS4xLjZsLS44LS4xLS45LS41cS0xLjYtMS4yLTMuMi0xLjctMS41LS42LTMuNy0uNi0yLjcgMC00LjMgMS4xLTEuNiAxLTEuNiAzIDAgMS43IDEuNCAyLjYgMS40LjggNC44IDEuNiAzLjUuOCA1LjcgMS44IDIuMyAxIDMuNCAyLjUgMS4yIDEuNSAxLjIgMy44IDAgMi41LTEuNCA0LjQtMS4zIDEuOS0zLjkgMy0yLjQgMS01LjcgMXptMjQuNC0uMnEtMS4yIDAtMS45LS43dC0uNy0xLjh2LTIxLjZoLTcuM3EtMi40IDAtMi40LTIuMnQyLjQtMkg1MTdxMi40IDAgMi40IDJ0LTIuNCAyLjJoLTcuM3YyMS42cTAgMS4xLS43IDEuOHQtMS45Ljd6bTE3LjgtLjJxLTEuMiAwLTEuOS0uNi0uNi0uNy0uNi0xLjh2LTIzLjNxMC0xLjIuNi0xLjguNy0uNyAxLjktLjdoOHE2LjggMCAxMC42IDMuNyAzLjkgMy43IDMuOSAxMC40dC0zLjkgMTAuNHEtMy44IDMuNy0xMC43IDMuN3ptNy42LTQuMnE5LjcgMCA5LjctOS45dC05LjctOS45aC01djE5Ljh6bTIyLjUgNC4ycS0xLjEgMC0xLjgtLjYtLjYtLjctLjYtMS44di0yMy4zcTAtMS4yLjYtMS44LjctLjcgMS44LS43aDE0LjVxMS4xIDAgMS44LjUuNi42LjYgMS41IDAgMS0uNiAxLjYtLjcuNS0xLjguNWgtMTEuOXY3LjhoMTFxMS4yIDAgMS45LjUuNi41LjYgMS41dC0uNiAxLjUtMS44LjVoLTExdjguMmgxMS44cTEuMSAwIDEuOC42LjYuNS42IDEuNXQtLjYgMS41LTEuOC41em0zMC41LjRxLTMuMSAwLTUuOS0uOC0yLjctLjktNC40LTIuMy0xLS42LTEtMS45IDAtLjguNi0xLjQuNS0uNyAxLjItLjd0MS42LjZxMS43IDEuMiAzLjYgMS44IDEuOS42IDQuMi42IDIuOSAwIDQuNC0xIDEuNi0xIDEuNi0zIDAtMS42LTEuNS0yLjQtMS40LS44LTQuOC0xLjYtMy41LS43LTUuNy0xLjd0LTMuNC0yLjZxLTEtMS41LTEtNCAwLTIuNCAxLjMtNC40IDEuNC0yIDMuOS0zIDIuNS0xLjEgNS42LTEuMSA1LjggMCA5LjQgMyAuNS40LjcuOS4yLjQuMiAxIDAgLjktLjUgMS41dC0xLjIuNmwtLjctLjEtLjktLjVxLTEuNi0xLjItMy4yLTEuNy0xLjUtLjYtMy44LS42LTIuNyAwLTQuMyAxLjEtMS41IDEtMS41IDMgMCAxLjcgMS40IDIuNiAxLjQuOCA0LjcgMS42IDMuNi44IDUuOCAxLjggMi4yIDEgMy40IDIuNSAxLjIgMS41IDEuMiAzLjggMCAyLjUtMS40IDQuNC0xLjQgMS45LTMuOSAzLTIuNSAxLTUuNyAxem0zNy42LTQuM3EuOC44LjggMS44IDAgLjktLjcgMS42LS43LjctMS42LjctMSAwLTEuOS0uOWwtMTMuMy0xMi40djEwLjhxMCAxLjEtLjcgMS44LS43LjgtMS45Ljh0LTEuOS0uOHEtLjctLjctLjctMS44di0yMy41cTAtMS4yLjctMS45dDEuOS0uN3ExLjIgMCAxLjkuN3QuNyAxLjlWMTc1bDEyLjktMTIuMXEuNy0uNyAxLjYtLjcgMSAwIDEuNi43LjcuNy43IDEuNnQtLjggMS43bC0xMC43IDkuOHoiIGFyaWEtbGFiZWw9IlJVU1RERVNLIiBzdHlsZT0iZm9udC13ZWlnaHQ6NzAwO2ZvbnQtZmFtaWx5Ok51bml0bzstaW5rc2NhcGUtZm9udC1zcGVjaWZpY2F0aW9uOiZxdW90O051bml0byBCb2xkJnF1b3Q7Ii8+PC9nPjxnIHN0eWxlPSJmb250LXNpemU6MjIuNjY2N3B4O2xpbmUtaGVpZ2h0OjEuMjU7ZmlsbDojMDA3MWZmIj48cGF0aCBkPSJNMzkwLjggMjEyLjRxLjMtLjQuNy0uNC41IDAgLjguMy4zLjQuMy44dC0uMy43bC01LjMgNi43djYuNXEwIC42LS40IDEtLjMuMi0uOC4ydC0uOC0uM3EtLjMtLjMtLjMtLjl2LTYuNWwtNS40LTYuN3EtLjMtLjMtLjMtLjcgMC0uNS4zLS44LjQtLjMuOC0uMy41IDAgLjguNGw1IDYuMnptNi42IDE1LjlxLTEuNiAwLTIuOS0uOC0xLjItLjctMS45LTItLjYtMS4zLS42LTN0LjYtM3EuNy0xLjMgMi0yIDEuMi0uNyAyLjgtLjd0Mi44LjdxMS4zLjcgMiAyIC42IDEuMy42IDN0LS42IDNxLS43IDEuMy0yIDItMS4yLjgtMi44Ljh6bTAtMS45cTEuNSAwIDIuMy0xIC44LTEgLjgtMi45dC0uOC0yLjlxLS44LTEtMi4zLTF0LTIuMyAxcS0uOCAxLS44IDMgMCAxLjguOCAyLjguOCAxIDIuMyAxem0xNi41LTkuNnEuNiAwIC45LjMuMy4zLjMuOHY5LjJxMCAuNS0uMy44LS40LjMtLjkuM3QtLjgtLjNxLS4yLS4zLS4yLS43di0uOXEtLjYgMS0xLjUgMS41LTEgLjUtMiAuNS00IDAtNC00LjVWMjE4cTAtLjUuMi0uOC4zLS4zLjktLjMuNSAwIC44LjMuMy4zLjMuOHY1LjlxMCAxLjMuNiAyIC41LjYgMS42LjYgMS40IDAgMi4yLS45LjgtLjguOC0yLjNWMjE4cTAtLjUuMy0uOC4zLS4zLjgtLjN6bTEwLjIgMHExIDAgMSAxIDAgLjQtLjIuNy0uMi4yLS45LjNoLS42cS0xLjUuMi0yLjIgMS0uNiAxLS42IDIuMXY1LjJxMCAuNi0uNC44LS4zLjMtLjguM3QtLjgtLjNxLS4zLS4yLS4zLS44VjIxOHEwLS41LjMtLjguMy0uMy44LS4zdC44LjNxLjMuMy4zLjh2MXEuNC0xIDEuMy0xLjV0Mi0uNnptMTQuMyAwcTEgMCAxIDEgMCAuNC0uMi43bC0uOS4zaC0uN3EtMS40LjItMiAxLS44IDEtLjggMi4xdjUuMnEwIC42LS4zLjgtLjMuMy0uOC4zdC0uOC0uM3EtLjQtLjItLjQtLjhWMjE4cTAtLjUuNC0uOC4zLS4zLjgtLjN0LjguM3EuMy4zLjMuOHYxcS40LTEgMS4zLTEuNS44LS41IDItLjZ6bTEwLjkgOC41cS4zIDAgLjUuMy4yLjIuMi42IDAgLjYtLjggMS4xLS44LjUtMS44LjctLjkuMy0xLjcuMy0yLjcgMC00LjItMS42LTEuNS0xLjUtMS41LTQuMiAwLTEuNy42LTMgLjctMS4zIDItMiAxLjEtLjcgMi43LS43IDIuMiAwIDMuNSAxLjQgMS4zIDEuNCAxLjMgMy44IDAgMS0uOCAxaC03cS4yIDMuNSAzLjMgMy41LjkgMCAxLjUtLjNsMS4zLS42LjQtLjEuNS0uMnptLTQtNi45cS0xLjMgMC0yIC45LS45LjgtMSAyLjNoNS44cTAtMS41LS44LTIuMy0uNy0uOS0yLS45em0yMC0xLjZxMy43IDAgMy43IDQuNHY2cTAgLjQtLjMuNy0uMy4zLS44LjN0LS45LS4zcS0uMy0uMy0uMy0uOHYtNS45cTAtMS4zLS41LTItLjUtLjYtMS41LS42LTEuMyAwLTIgLjktLjcuOC0uNyAyLjN2NS4zcTAgLjUtLjMuOC0uNC4zLS45LjN0LS44LS4zcS0uMy0uMy0uMy0uOHYtNS45cTAtMS4zLS41LTItLjUtLjYtMS42LS42LTEuMiAwLTIgLjktLjcuOC0uNyAyLjN2NS4zcTAgLjUtLjMuOC0uMy4zLS44LjN0LS45LS4zcS0uMy0uMy0uMy0uOFYyMThxMC0uNS4zLS44LjQtLjMuOS0uMy40IDAgLjcuMy40LjMuNC44di44cS41LTEgMS4zLTEuNCAxLS41IDItLjUgMS4zIDAgMi4yLjUuOC41IDEuMiAxLjYuNS0xIDEuNS0xLjUgMS0uNiAyLjItLjZ6bTExLjcgMTEuNXEtMS43IDAtMy0uOC0xLjItLjctMS44LTItLjctMS4zLS43LTN0LjctM3EuNi0xLjMgMS45LTIgMS4yLS43IDIuOS0uN3QyLjguN3ExLjMuNyAyIDIgLjYgMS4zLjYgM3QtLjcgM3EtLjYgMS4zLTEuOSAyLTEuMi44LTIuOC44em0wLTEuOXExLjUgMCAyLjMtMSAuOC0xIC44LTIuOXQtLjgtMi45cS0uOS0xLTIuMy0xdC0yLjQgMXEtLjggMS0uOCAzIDAgMS44LjggMi44LjggMSAyLjQgMXptMTMuMyAwcS41LjEuNy4zLjIuMi4yLjYgMCAuNS0uMy43LS40LjMtMSAuMmgtLjdxLTEuOC0uMi0yLjctMS4xLTEtMS0xLTN2LTUuM2gtMS4zcS0xIDAtMS0uOSAwLS40LjMtLjYuMy0uMy43LS4zaDEuNHYtMi4zcTAtLjUuMy0uOC4zLS4zLjgtLjN0LjkuM3EuMy4zLjMuOHYyLjNoMi4ycS41IDAgLjcuMy4zLjIuMy42IDAgLjQtLjMuNy0uMi4yLS43LjJINDg4djUuNXEwIDEgLjQgMS42LjUuNCAxLjQuNXptMTEuMi0xcS40IDAgLjYuMi4yLjIuMi42IDAgLjYtLjggMS4xLS44LjUtMS44LjctMSAuMy0xLjguMy0yLjYgMC00LjEtMS42LTEuNS0xLjUtMS41LTQuMiAwLTEuNy42LTMgLjctMS4zIDEuOS0ydDIuOC0uN3EyLjIgMCAzLjUgMS40IDEuMyAxLjQgMS4zIDMuOCAwIDEtLjkgMWgtN3EuMyAzLjUgMy40IDMuNS45IDAgMS41LS4zbDEuMy0uNi4zLS4xLjUtLjJ6bS0zLjktN3EtMS4zIDAtMi4xLjktLjguOC0xIDIuM2g1LjlxMC0xLjUtLjgtMi4zLS43LS45LTItLjl6bTIyLjMtNi40cS41IDAgLjguMy40LjMuNC44djE0cTAgLjUtLjQuOC0uMy4zLS44LjN0LS44LS4zcS0uMy0uMy0uMy0uOHYtMXEtLjUgMS0xLjUgMS42LTEgLjYtMi4yLjYtMS40IDAtMi41LS44LTEuMS0uNy0xLjgtMi0uNi0xLjMtLjYtMyAwLTEuOC42LTMgLjctMS4zIDEuOC0yIDEtLjcgMi41LS43IDEuMyAwIDIuMi41IDEgLjUgMS41IDEuNVYyMTNxMC0uNC4zLS43LjMtLjMuOC0uM3ptLTQuMiAxNC40cTEuNSAwIDIuMy0xIC44LTEgLjgtMi45dC0uOC0yLjlxLS44LTEtMi4zLTF0LTIuMyAxcS0uOSAxLS45IDIuOSAwIDEuOC45IDIuOS44IDEgMi4zIDF6bTE3LjItMXEuMyAwIC41LjJ0LjIuNnEwIC42LS44IDEuMS0uOC41LTEuNy43LTEgLjMtMS44LjMtMi42IDAtNC4yLTEuNi0xLjUtMS41LTEuNS00LjIgMC0xLjcuNy0zdDEuOS0ycTEuMi0uNyAyLjctLjcgMi4yIDAgMy41IDEuNCAxLjMgMS40IDEuMyAzLjggMCAxLS44IDFoLTdxLjIgMy41IDMuNCAzLjUuOCAwIDEuNC0uMy43LS4yIDEuMy0uNmwuNC0uMS41LS4yem0tNC03cS0xLjIgMC0yIC45LS44LjgtMSAyLjNoNS45cS0uMS0xLjUtLjgtMi4zLS43LS45LTItLjl6bTExLjIgOS45cS0yLjMgMC0zLjgtMS0uNC0uMi0uNi0uNWwtLjEtLjZxMC0uNC4yLS42LjItLjMuNS0uM3QxIC40bDEuMi42cS43LjIgMS43LjJ0MS43LS40cS42LS40LjYtMSAwLS41LS4zLS44LS4yLS4zLS44LS41bC0xLjctLjVxLTItLjQtMy0xLjEtLjgtLjgtLjgtMiAwLTEgLjYtMS44dDEuNi0xLjJxMS0uNCAyLjItLjQgMSAwIDEuOC4yLjkuMiAxLjUuNy44LjUuOCAxLjEgMCAuNC0uMy43LS4yLjItLjUuMmgtLjRxLS4yIDAtLjUtLjRsLTEuMi0uNXEtLjUtLjItMS4zLS4yLTEgMC0xLjUuNC0uNi40LS42IDEgMCAuNy41IDEgLjYuNCAyIC43IDEuNi4zIDIuNC44LjkuNCAxLjIgMSAuNC42LjQgMS41IDAgMS41LTEuMiAyLjQtMS4yLjktMy4zLjl6bTE2LjQtMnEuNC4zLjQuOHQtLjMuOHEtLjMuMy0uNy4zLS41IDAtLjgtLjNsLTUuNi01djQuMnEwIC41LS40LjgtLjMuMy0uOC4zdC0uOC0uM3EtLjMtLjMtLjMtLjh2LTE0cTAtLjUuMy0uOC4zLS4zLjgtLjN0LjguM3EuNC4zLjQuOHY4LjlsNS4xLTQuOHEuNC0uNC44LS40dC43LjNxLjMuNC4zLjh0LS4zLjhsLTQgMy43em03LjcuMnEuNSAwIC43LjIuMy4yLjMuNiAwIC41LS40LjctLjMuMy0xIC4yaC0uNnEtMS45LS4yLTIuOC0xLjEtLjktMS0uOS0zdi01LjNoLTEuM3EtMSAwLTEtLjkgMC0uNC4yLS42LjMtLjMuOC0uM2gxLjN2LTIuM3EwLS41LjMtLjguMy0uMy45LS4zLjUgMCAuOC4zLjMuMy4zLjh2Mi4zaDIuM3EuNCAwIC43LjMuMy4yLjMuNiAwIC40LS4zLjctLjMuMi0uNy4yaC0yLjN2NS41cTAgMSAuNCAxLjYuNS40IDEuNC41em03LjQgMS44cS0xLjYgMC0yLjgtLjgtMS4zLS43LTItMi0uNi0xLjMtLjYtM3QuNi0zcS43LTEuMyAyLTIgMS4yLS43IDIuOC0uN3QyLjkuN3ExLjIuNyAxLjkgMnQuNyAzcTAgMS43LS43IDN0LTIgMnEtMS4xLjgtMi44Ljh6bTAtMS45cTEuNSAwIDIuMy0xIC45LTEgLjktMi45dC0uOS0yLjlxLS44LTEtMi4zLTF0LTIuMyAxcS0uOCAxLS44IDMgMCAxLjguOCAyLjguOCAxIDIuMyAxem0xNC05LjZxMS40IDAgMi41Ljd0MS43IDJxLjcgMS4zLjcgMyAwIDEuOC0uNiAzdC0xLjggMnEtMS4xLjgtMi42LjgtMS4yIDAtMi4yLS42LS45LS41LTEuNC0xLjV2NXEwIC41LS4zLjgtLjMuMy0uOC4zdC0uOS0uM3EtLjMtLjMtLjMtLjh2LTEzLjNxMC0uNS4zLS44LjMtLjMuOS0uMy41IDAgLjguMy4zLjMuMy44djFxLjUtMSAxLjQtMS42IDEtLjUgMi4yLS41em0tLjYgOS42cTEuNSAwIDIuMy0xIC44LTEgLjgtMi44IDAtMi0uOC0zdC0yLjMtMXEtMS41IDAtMi4zIDEtLjggMS0uOCAzIDAgMS44LjggMi44LjggMSAyLjMgMXoiIGFyaWEtbGFiZWw9IllvdXIgcmVtb3RlIGRlc2t0b3AiIHN0eWxlPSJmb250LXdlaWdodDo2MDA7Zm9udC1mYW1pbHk6TnVuaXRvOy1pbmtzY2FwZS1mb250LXNwZWNpZmljYXRpb246JnF1b3Q7TnVuaXRvIFNlbWktQm9sZCZxdW90OyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTcuNSAyNy41KSIvPjwvZz48L2c+PHBhdGggZmlsbD0idXJsKCNiKSIgZD0ibTUzMy43IDc0LjItNy43IDcuNmMtMS40IDEuMy0yIDMuMi0xLjMgNC45YTI4IDI4IDAgMCAxLTUuMiAzMiAyOC4xIDI4LjEgMCAwIDEtMzIgNS4yYy0xLjctLjctMy41IDAtNC43IDEuMmwtNy45IDcuOGE0LjIgNC4yIDAgMCAwIC44IDYuNSA0NyA0NyAwIDAgMCA2NC42LTY0LjMgNC4yIDQuMiAwIDAgMC0zLTIgNC4yIDQuMiAwIDAgMC0zLjYgMXpNNDY3IDY1LjhhNDYuOSA0Ni45IDAgMCAwLTcuMyA1Ny41IDQuMiA0LjIgMCAwIDAgNi42LjlsNy43LTcuNmMxLjQtMS4zIDItMy4yIDEuMy01YTI4IDI4IDAgMCAxIDUuMi0zMiAyOC4xIDI4LjEgMCAwIDEgMzItNS4yYzEuNi43IDMuNS4xIDQuNy0xbDcuOS04YTQuMiA0LjIgMCAwIDAtLjgtNi41IDQ3IDQ3IDAgMCAwLTU3LjQgNy4xeiIgc3R5bGU9Imlzb2xhdGlvbjppc29sYXRlO2ZpbGw6dXJsKCNjKTtzdHJva2Utd2lkdGg6Ljk4Nzk4OCIvPjwvc3ZnPg=="
+      },
+      {
+        "file": "res/logo.svg",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWw6c3BhY2U9InByZXNlcnZlIiB3aWR0aD0iMjYiIGhlaWdodD0iMjYiIHN0eWxlPSJpc29sYXRpb246aXNvbGF0ZSIgdmlld0JveD0iNjYuOTkzIDg5Ny40ODQgMjYgMjYiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCB4bGluazpocmVmPSIjYSIgaWQ9ImIiIHgxPSIuMTQ4IiB4Mj0iLjg0NSIgeTE9Ii44NTEiIHkyPSIuMTU0IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDI2LjAwMDQ4IDAgMCAyNS45OTkzNSA2Ni45OTMgODk3LjQ4NSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIi8+PC9kZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9Ii4xNDgiIHgyPSIuODQ1IiB5MT0iLjg1MSIgeTI9Ii4xNTQiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMjYuMzAxIDAgMCAyNi4zMzEgOTAuNjc0IDkxMS43NTcpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDA0YmE2IiBzdHlsZT0ic3RvcC1jb2xvcjojMDA3MWZmO3N0b3Atb3BhY2l0eToxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDBiZmUxIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBiZmUxO3N0b3Atb3BhY2l0eToxIi8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJtODkuMzE4IDkwMy41NTItMi4xMzUgMi4xMjJjLS4zNzYuMzM3LS41NTguODc5LS4zNDcgMS4zMzcgMS40MjIgMi45NzYuODgyIDYuNTI0LTEuNDUyIDguODU2LTIuMzM1IDIuMzMxLTUuODg3IDIuODctOC44NjYgMS40NDktLjQzOS0uMTk3LS45NTQtLjAzLTEuMjkyLjMxMmwtMi4xNyAyLjE2N2ExLjE1NCAxLjE1NCAwIDAgMCAuMjA4IDEuODEgMTMuMDA1IDEzLjAwNSAwIDAgMCAxNS45MS0xLjkxMiAxMi45NyAxMi45NyAwIDAgMCAxLjk1Ni0xNS44ODcgMS4xNTQgMS4xNTQgMCAwIDAtMS44MTItLjI1NHptLTE4LjQ2Ny0yLjMwNWExMi45NjkgMTIuOTY5IDAgMCAwLTIuMDIgMTUuODg1IDEuMTU0IDEuMTU0IDAgMCAwIDEuODEyLjI1NGwyLjEyNC0yLjExYy4zODUtLjMzNi41NzItLjg4NC4zNTktMS4zNDgtMS40MjMtMi45NzYtLjg4NC02LjUyNCAxLjQ1MS04Ljg1NiAyLjMzNC0yLjMzMiA1Ljg4Ny0yLjg3MSA4Ljg2Ni0xLjQ1LjQzNC4xOTQuOTQyLjAzMyAxLjI4MS0uM2wyLjE4Mi0yLjE4YTEuMTUyIDEuMTUyIDAgMCAwLS4yMDgtMS44MSAxMy4wMDkgMTMuMDA5IDAgMCAwLTE1Ljg5MyAxLjk3M3oiIHN0eWxlPSJmaWxsOnVybCgjYik7c3Ryb2tlLXdpZHRoOi45ODc5ODgiLz48L3N2Zz4="
+      },
+      {
+        "file": "flutter/assets/icon.svg",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWw6c3BhY2U9InByZXNlcnZlIiB2aWV3Qm94PSI2Ni45OTMgODk3LjQ4NCAyNiAyNiI+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iLjE0OCIgeDI9Ii44NDUiIHkxPSIuODUxIiB5Mj0iLjE1NCIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgyNi4zMDEgMCAwIDI2LjMzMSA5MC42NzQgOTExLjc1NykiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMDcxZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMGJmZTEiLz48L2xpbmVhckdyYWRpZW50PjxkZWZzPjxsaW5lYXJHcmFkaWVudCB4bGluazpocmVmPSIjYSIgaWQ9ImIiIHgxPSIuMTQ4IiB4Mj0iLjg0NSIgeTE9Ii44NTEiIHkyPSIuMTU0IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDI2LjAwMDQ4IDAgMCAyNS45OTkzNSA2Ni45OTMgODk3LjQ4NSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIi8+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Im04OS4zMTggOTAzLjU1Mi0yLjEzNSAyLjEyMmMtLjM3Ni4zMzctLjU1OC44NzktLjM0NyAxLjMzNyAxLjQyMiAyLjk3Ni44ODIgNi41MjQtMS40NTIgOC44NTYtMi4zMzUgMi4zMzEtNS44ODcgMi44Ny04Ljg2NiAxLjQ0OS0uNDM5LS4xOTctLjk1NC0uMDMtMS4yOTIuMzEybC0yLjE3IDIuMTY3YTEuMTU0IDEuMTU0IDAgMCAwIC4yMDggMS44MSAxMy4wMDUgMTMuMDA1IDAgMCAwIDE1LjkxLTEuOTEyIDEyLjk3IDEyLjk3IDAgMCAwIDEuOTU2LTE1Ljg4NyAxLjE1NCAxLjE1NCAwIDAgMC0xLjgxMi0uMjU0em0tMTguNDY3LTIuMzA1YTEyLjk2OSAxMi45NjkgMCAwIDAtMi4wMiAxNS44ODUgMS4xNTQgMS4xNTQgMCAwIDAgMS44MTIuMjU0bDIuMTI0LTIuMTFjLjM4NS0uMzM2LjU3Mi0uODg0LjM1OS0xLjM0OC0xLjQyMy0yLjk3Ni0uODg0LTYuNTI0IDEuNDUxLTguODU2IDIuMzM0LTIuMzMyIDUuODg3LTIuODcxIDguODY2LTEuNDUuNDM0LjE5NC45NDIuMDMzIDEuMjgxLS4zbDIuMTgyLTIuMThhMS4xNTIgMS4xNTIgMCAwIDAtLjIwOC0xLjgxIDEzLjAwOSAxMy4wMDkgMCAwIDAtMTUuODkzIDEuOTczeiIvPjwvc3ZnPg=="
+      },
+      {
+        "file": "res/icon.png",
+        "uri": "data:image/png;base64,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iDjmitFIEWC49BFABBABZltFbIcAwIatKQDkEAFEABFgxaOtAAA6592rJ1IAyOAmgAggAmyZb8Z2CABc+WA7Df8MIoAIIAJs2VYEANA5v7VxOo3/DCKACCACrJ+sx3YIAJywMQWAskcAEUAEOGzJfDTaAQB00Afun9shAHgdoMwRQAS4bLgS2yEA8MEbUwAoewQQAUSA155aCQCgs856rJpGfwY3AUQAEWDp43OxHQIAf3FdK439kkcAEUAE+PFltQAAOuvG0Xoa/BncBBABRID/3jwd2yEA8GvLUgAoewQQAUSAv15dj1IAAL8CzCYCiAAiwJ/cty22QwDgh85pppFf8gggAogAX/ALQADouGYRceiyNPa9DlD2CCAC/OIdE7EdAgDvPCkFgLJHABFABFj+SCsAgM57+XXjaeiX/CaACCACfP/XxmI7BABedlwKAGWPACKACLB5sggAoPO++8bJNPJLHgFEABHg7TePxHYIABz70Ub0/Xej9BFABBABDtp+6q0oAQDgtzdOp4Ff8gggAogAL107FPR8AKDajIXxn06JI4AIIAI8f2klygEA+O/759K4L3kEEAFEgGNuGAh6PgDQP12k8V/yCCACiADvOKsa5QAAnPpIJQ37DCKACCAC1NpF0NMBgPtGUgAoewQQAUSAn1hWi3IAAK4aqKVRn0EEEAFEgMFaK+jpAMAtT6QAUPYIIAKIAH+0ohHlAABsGG9E3yUj2UQAEUAEuHemEfR0AGDF5hQAyh4BRAAR4APrG1EOAMDDc62FAJBNBBABRID1k/WgpwMAl9zX3nH0iwD/j7277rKryvc9XAna7npcGj3t7q7IcW/34467u3NxDx46niAJxHB3iAMJScq9auvvVo/5x76CU5Vac+/nGWO9iO9nzblWQSOACHDOA5UAAIphoFJP418EEAEyiQAL2keClg4AnH9vCgAigAiQQwSYs6oaAEBxvPa6dhFABMgmAlyzcTho6QDASbelAJBDBBABRIB7N9WiOACA353XmYZ/BhFABBABzn9mKBAAWtqht6QAkEMEEAFEgA0D9SgOAOATC7vT6BcBMogAIsDJaweDlg4A/Nf11ZcXAESACQ8AIsDzP8X6cwsAsPuy3jT4M4gAIoAIcNjK/qClAwA/n50CgAjgJEDRI8D2Jw5HsQAAP767L439DCKACCAC/PfjfUFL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JOMfAkAACAABIAAEgACFIsDk4p3yxCASAJCkNo//7ZtBDwEgAASAABCgaASYgQAtRoAdbu1HAgCS1NL2umI8/puDABAAAkAACAABIECRCPBrF/nRPwEASfKX/+ZKRAAIAAEgAASAAD4HgADfespMpgZ1WpgAgCRp36vqTGw/akZ/mQgAASAABIAAEMBLAAjw+e+fykPTo7Q6AQBJMv5HBSMABIAAEAACQAAvASDAJ574es5/ZhgJAEiS8V8wAkAACAABIAAEgAAQ4LD75iMBAEky/iEABIAAEAACQICCPweAAH99dS8SAJAk479gBIAAEAACQAAIAAEgwE+d082gStuSAIAk7X5ZnYntRuMrGgEgAASAABAAAkAACPCNJ8/klbk6LUsCAJK0z5XN+C8cASAABIAAEAACQAAI8AXvn86D01UkAQBJxn+hCAABIAAEgAAQAAJAgE85cSqXPbcQSQBAkvFfKAJAAAgAASAABIAAEGBy8d73yCCSAIAk479gBIAAEAACQAAIAAEgwJ53zKVlSQBAkna5tGrGffkIAAEgAASAABAAAkCAv75qNpIAgCTjv2AEgAAQAAJAAAgAASDAz53r3/21LgEASdrlkioT2zaDvnAEgAAQAAJAAAgAASDA95zWyfSgTvuSAIAk47+5shEAAkAACAABIAAEgABftWYmT/eqtDQJAEgy/stHAAgAASAABIAAEAACfOH7pvPA1CgtSgIAkrTzEuO/TASAABAAAkAACAABIMBnnDSd615ciCQAIMn4hwAQAAJAAAgAASBAoQjwicdP5cwnh5EEACQZ/xAAAkAACAABIAAEKBQBJhfvxAcHkdQiAJCkHS9uxj8EgAAQAAJAAAgAAVqCAHvfMRdJLQIASdr54roZ9BAAAkAACAABIAAEaAcC/Of1/UhqEQBI0k4bxv82VXMQAAJAAAgAASAABCgfAf7qytnUkdReAJBk/EMACAABIAAEgAAQoHgE+MNLehlZ/xIAkGT8NwAAASAABGgHAuwLASAABGgTAvzK+d0MqkgCAJKMfy8BIAAE8BIAAkAACFAqAvz8Od3MjepIAgCSjH8IAAEgAASAABAAAhSKAD9yRjedYR1JLQEASdruwqXHv88BIAAEgAA+B4AAEKBMBPjeU7t5bb6OpJYAgCTteNHS499LAAgAASCAlwAQAAKUiQDftr6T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"
+      }
+    ],
+    "markFiles": 22,
+    "linked": false
+  },
+  "motion": {
+    "tokens": [],
+    "durations": [],
+    "easings": [],
+    "keyframes": [],
+    "animations": [],
+    "reduced": [],
+    "reducedCount": 0,
+    "scripted": 0,
+    "libraries": [],
+    "sounds": {
+      "count": 0,
+      "sample": []
+    }
+  },
+  "words": {
+    "total": 0,
+    "casing": {
+      "sentence": 0,
+      "title": 0,
+      "upper": 0,
+      "lower": 0,
+      "other": 0
+    },
+    "labels": []
+  },
+  "grade": {
+    "score": 49,
+    "raw": 52,
+    "gate": {
+      "check": "colourUse",
+      "problem": "colours written by hand",
+      "summary": "6% of 165 colour uses go through a token (155 hand-written colours)."
+    },
+    "letter": "F",
+    "verdict": "failing",
+    "checks": [
+      {
+        "id": "readable",
+        "title": "The UI code can be read",
+        "problem": "the UI code cannot be read",
+        "weight": 10,
+        "blocking": true,
+        "score": 1,
+        "status": "pass",
+        "summary": "Read Flutter, Android views (XML resources), Web (CSS and markup), UIKit.",
+        "failures": [],
+        "next": null
+      },
+      {
+        "id": "tokens",
+        "title": "Design tokens are declared",
+        "problem": "too few design tokens",
+        "weight": 20,
+        "blocking": false,
+        "score": 0.6,
+        "status": "warn",
+        "summary": "19 colour tokens, 0 spacing tokens, 0 radius tokens, 0 type-size tokens, 0 font tokens.",
+        "failures": [],
+        "next": "Declare spacing, radius and type-size steps as tokens next to the colours, from the inferred scales below."
+      },
+      {
+        "id": "colourUse",
+        "title": "Colours come from tokens",
+        "problem": "colours written by hand",
+        "weight": 25,
+        "blocking": false,
+        "score": 0.06,
+        "status": "fail",
+        "summary": "6% of 165 colour uses go through a token (155 hand-written colours).",
+        "failures": [
+          {
+            "site": "flutter/android/app/src/main/res/drawable/floating_window.xml:3",
+            "text": "#ffffff (grey-50) ×23 → use ic_launcher_background"
+          },
+          {
+            "site": "src/ui/cm.css:29",
+            "text": "#808080 (grey-400) ×14"
+          },
+          {
+            "site": "flutter/lib/desktop/pages/desktop_home_page.dart:355",
+            "text": "#dddddd (grey-100) ×9 → use border (ΔE 5.2)"
+          },
+          {
+            "site": "src/ui/cm.css:238",
+            "text": "#000000 (grey-950) ×8"
+          },
+          {
+            "site": "flutter/lib/common.dart:487",
+            "text": "#24252b (grey-750) ×5 → use canvasColor (ΔE 2.1)"
+          },
+          {
+            "site": "flutter/lib/desktop/pages/desktop_setting_page.dart:1635",
+            "text": "#ffcc00 (yellow-150) ×4"
+          }
+        ],
+        "next": "Replace the hand-written colours that match a token: #ffffff → ic_launcher_background, #dddddd → border, #24252b → canvasColor."
+      },
+      {
+        "id": "palette",
+        "title": "The palette is small and distinct",
+        "problem": "too many or near-duplicate colours",
+        "weight": 10,
+        "blocking": false,
+        "score": 0.58,
+        "status": "warn",
+        "summary": "52 distinct colours after merging shades closer than ΔE 2.3; 5 near-duplicate token pairs.",
+        "failures": [
+          {
+            "site": "darkGray",
+            "text": "darkGray #949494 ≈ hoverBorder #999999 (ΔE 1.6)"
+          },
+          {
+            "site": "primary",
+            "text": "primary #0071ff ≈ sidebarColor #0c6af6 (ΔE 2.1)"
+          },
+          {
+            "site": "accent",
+            "text": "accent #0071ff ≈ sidebarColor #0c6af6 (ΔE 2.1)"
+          },
+          {
+            "site": "accent50",
+            "text": "accent50 #0071ff77 ≈ sidebarColor #0c6af6 (ΔE 2.1)"
+          },
+          {
+            "site": "accent80",
+            "text": "accent80 #0071ffaa ≈ sidebarColor #0c6af6 (ΔE 2.1)"
+          }
+        ],
+        "next": "Merge near-identical tokens, starting with darkGray and hoverBorder."
+      },
+      {
+        "id": "scales",
+        "title": "Spacing, radius and type sizes follow a scale",
+        "problem": "lengths off the scale",
+        "weight": 10,
+        "blocking": false,
+        "score": 0.34,
+        "status": "fail",
+        "summary": "0% of 730 lengths use a token; 235 hand-written lengths sit off the 4-step grid or the declared scale.",
+        "failures": [
+          {
+            "site": "flutter/lib/common.dart:345",
+            "text": "space 3"
+          },
+          {
+            "site": "flutter/lib/common.dart:642",
+            "text": "space 10.0"
+          },
+          {
+            "site": "flutter/lib/common.dart:916",
+            "text": "space 30"
+          },
+          {
+            "site": "flutter/lib/common.dart:269",
+            "text": "radius 5"
+          },
+          {
+            "site": "flutter/lib/common.dart:289",
+            "text": "radius 5"
+          },
+          {
+            "site": "flutter/lib/common.dart:386",
+            "text": "radius 18.0"
+          },
+          {
+            "site": "src/ui/common.css:149",
+            "text": "size 1.2em"
+          },
+          {
+            "site": "src/ui/common.css:153",
+            "text": "size 1.2em"
+          },
+          {
+            "site": "src/ui/common.css:480",
+            "text": "size 1.2em"
+          }
+        ],
+        "next": "Declare a space scale as tokens (the code mostly uses 2, 4, 5, 6, 8, 10, 12, 16 px) and snap the other values to it."
+      },
+      {
+        "id": "duplicates",
+        "title": "No copy-pasted rules or components",
+        "problem": "copy-pasted rules",
+        "weight": 10,
+        "blocking": false,
+        "score": 1,
+        "status": "pass",
+        "summary": "0 duplicates among 305 style rules and 3 components.",
+        "failures": [],
+        "next": null
+      },
+      {
+        "id": "inline",
+        "title": "Few inline styles",
+        "problem": "inline styles",
+        "weight": 5,
+        "blocking": false,
+        "score": 0.86,
+        "status": "pass",
+        "summary": "2 inline style values.",
+        "failures": [],
+        "next": null
+      },
+      {
+        "id": "themes",
+        "title": "Light and dark themes",
+        "problem": "one theme only",
+        "weight": 5,
+        "blocking": false,
+        "score": 1,
+        "status": "pass",
+        "summary": "Theme switching found (flutter-dark); 0 colour tokens change per theme.",
+        "failures": [],
+        "next": null
+      },
+      {
+        "id": "fonts",
+        "title": "Few font families",
+        "problem": "too many font families",
+        "weight": 5,
+        "blocking": false,
+        "score": 1,
+        "status": "pass",
+        "summary": "3 font families named (WorkSans, monospace, Consolas).",
+        "failures": [],
+        "next": null
+      }
+    ],
+    "next": [
+      {
+        "check": "colourUse",
+        "gain": 26,
+        "text": "Replace the hand-written colours that match a token: #ffffff → ic_launcher_background, #dddddd → border, #24252b → canvasColor."
+      },
+      {
+        "check": "tokens",
+        "gain": 9,
+        "text": "Declare spacing, radius and type-size steps as tokens next to the colours, from the inferred scales below."
+      },
+      {
+        "check": "scales",
+        "gain": 7,
+        "text": "Declare a space scale as tokens (the code mostly uses 2, 4, 5, 6, 8, 10, 12, 16 px) and snap the other values to it."
+      },
+      {
+        "check": "palette",
+        "gain": 5,
+        "text": "Merge near-identical tokens, starting with darkGray and hoverBorder."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "mark",
+      "group": "Identity",
+      "title": "Mark",
+      "lead": "The logo, icon and favicon files the product ships, read from the repo.",
+      "state": "partial",
+      "checks": [],
+      "findings": [],
+      "gaps": [
+        {
+          "key": "markRules",
+          "found": "rules for the mark",
+          "looked": "The code holds the mark, not how to use it: clear space, smallest size, where it goes, what not to do.",
+          "next": "Write those rules into the design doc, next to the mark."
+        }
+      ]
+    },
+    {
+      "id": "lockups",
+      "group": "Identity",
+      "title": "Wordmark and lockups",
+      "lead": "The product name, set in its own type, beside its mark.",
+      "state": "partial",
+      "checks": [],
+      "findings": [],
+      "gaps": [
+        {
+          "key": "lockups",
+          "found": "lockups",
+          "looked": "No mark beside the name, and no rules for how the two sit together, were found in the code.",
+          "next": "Draw the lockups the product uses (mark and name side by side, mark alone) and keep them as files next to the mark."
+        }
+      ]
+    },
+    {
+      "id": "colour",
+      "group": "Foundations",
+      "title": "Colour",
+      "lead": "Every colour token, the colours used in the code grouped by how close they are, and how text sits on its surfaces.",
+      "state": "fail",
+      "checks": [
+        "tokens",
+        "colourUse",
+        "palette"
+      ],
+      "findings": [],
+      "gaps": [
+        {
+          "key": "pairs",
+          "found": "text and surface pairs",
+          "looked": "No token pair of text on surface could be read, so contrast was not checked.",
+          "next": "Name the text and surface tokens by role (`--text`, `--surface`) so the pairs can be checked."
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "group": "Foundations",
+      "title": "Type",
+      "lead": "The fonts the code declares and the type sizes it uses.",
+      "state": "partial",
+      "checks": [],
+      "findings": [],
+      "gaps": [
+        {
+          "key": "typeTokens",
+          "found": "type-size tokens",
+          "looked": "23 sizes are written by hand.",
+          "next": "Declare these sizes as tokens and use them."
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "group": "Foundations",
+      "title": "Space and shape",
+      "lead": "The spacing and corner radii the code uses, as a scale.",
+      "state": "fail",
+      "checks": [
+        "scales"
+      ],
+      "findings": [],
+      "gaps": []
+    },
+    {
+      "id": "components",
+      "group": "Expression",
+      "title": "Components",
+      "lead": "The parts of the interface, read from the code.",
+      "state": "partial",
+      "checks": [],
+      "findings": [],
+      "gaps": [
+        {
+          "key": "specimens",
+          "found": "live specimens",
+          "looked": "The parts are listed from the code. Drawing them live needs the app running, which the spec does not do.",
+          "next": "Add a story or a specimen page per component, so each can be seen on its own."
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "group": "Expression",
+      "title": "Motion and sound",
+      "lead": "Durations, easings, keyframes and sound.",
+      "state": "gap",
+      "checks": [],
+      "findings": [],
+      "gaps": [
+        {
+          "key": "motion",
+          "found": "motion",
+          "looked": "No transition, animation, keyframes or motion library was found.",
+          "next": "If the UI moves, declare its durations and easings as tokens first."
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "group": "Expression",
+      "title": "Words",
+      "lead": "The words on buttons, headings and labels, and how they are cased.",
+      "state": "gap",
+      "checks": [],
+      "findings": [],
+      "gaps": [
+        {
+          "key": "words",
+          "found": "interface words",
+          "looked": "No button, heading, label, placeholder or aria-label text was found in the code. The words may live in translation files.",
+          "next": "Keep the interface words in one place, and write down their voice and casing."
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "group": "Files",
+      "title": "Assets",
+      "lead": "The files the interface draws on.",
+      "state": "pass",
+      "checks": [],
+      "findings": [],
+      "gaps": []
+    },
+    {
+      "id": "exceptions",
+      "group": "Exceptions",
+      "title": "Exceptions",
+      "lead": "Everything that goes around the system: hand-written values, off-scale lengths, inline styles.",
+      "state": "partial",
+      "checks": [],
+      "findings": [],
+      "gaps": [
+        {
+          "key": "exceptions",
+          "found": "approved exceptions",
+          "looked": "No list says which of these are meant.",
+          "next": "Fix the ones that are mistakes, and list the rest with a reason, so the next read can tell them apart."
+        }
+      ]
+    }
+  ]
+}

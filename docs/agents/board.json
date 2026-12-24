@@ -1,0 +1,44 @@
+{
+  "owner": "kmhirsi",
+  "number": 8,
+  "repo": "kmhirsi/rustdesk",
+  "projectId": "PVT_kwHOA2XHg84BxAkf",
+  "fields": {
+    "status": {
+      "id": "PVTSSF_lAHOA2XHg84BxAkfzhu6kLM",
+      "options": {
+        "Backlog": "4ab040e2",
+        "Ready": "ddbd29db",
+        "In progress": "df71fc1d",
+        "In review": "160c671c",
+        "Done": "0c746fde"
+      }
+    },
+    "planned": {
+      "id": "PVTSSF_lAHOA2XHg84BxAkfzhu6kNs",
+      "options": {
+        "Tier 1": "c521cb9e",
+        "Tier 2": "102a253d",
+        "Tier 3": "3d8e9470",
+        "Human": "1c073c83",
+        "Parent": "4ac28b65"
+      }
+    },
+    "rounds": {
+      "id": "PVTF_lAHOA2XHg84BxAkfzhu6kP0"
+    },
+    "cost": {
+      "id": "PVTF_lAHOA2XHg84BxAkfzhu6kRE"
+    }
+  },
+  "swarm": {
+    "slots": 2,
+    "testFile": "(^|/)(test_[^/]+|[^/]+_test)\\.\\w+$|\\.(test|spec)\\.\\w+$",
+    "checks": [
+      "cargo fmt --all -- --check",
+      "cargo clippy --workspace -- -D warnings",
+      "cargo test --workspace"
+    ],
+    "shot": "node docs/agents/shot.mjs --root {fixture} --view {view} --width {width} --theme {theme} --probe {probe} --shot {out}"
+  }
+}

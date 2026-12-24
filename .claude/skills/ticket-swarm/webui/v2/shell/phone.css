@@ -1,0 +1,144 @@
+@media (width < 900px) {
+  .app {
+    grid-template:
+      'title' 2.75rem
+      'note' auto
+      'main' minmax(0, 1fr)
+      'panel' auto
+      'status' 1.5rem
+      'act' 3.25rem / minmax(0, 1fr);
+    height: 100dvh;
+  }
+
+  .titlebar {
+    gap: var(--space-2);
+  }
+
+  .brand {
+    gap: var(--space-2);
+  }
+
+  .cmd {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cmd span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cmd kbd {
+    display: none;
+  }
+
+  .activity {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0;
+    border-top: 1px solid var(--line-soft);
+    border-right: 0;
+  }
+
+  .activity a,
+  .activity a.phone {
+    display: grid;
+    flex: 1;
+    width: auto;
+    height: 100%;
+  }
+
+  .activity a[href='#inbox'] {
+    order: -1;
+  }
+
+  .activity-sep {
+    display: none;
+  }
+
+  #inbox-bell,
+  .titlebar .repo {
+    display: none;
+  }
+
+  .activity a[aria-current]::before {
+    top: 0;
+    right: var(--space-2);
+    bottom: auto;
+    left: var(--space-2);
+    width: auto;
+    height: 2px;
+  }
+
+  #repo-menu,
+  #branch-menu {
+    inset: 2.75rem 0.5rem auto;
+    width: auto;
+    max-height: calc(100dvh - 9rem);
+  }
+
+  .repo-row {
+    min-height: 2.75rem;
+  }
+
+  .repo-folder,
+  .repo-small {
+    height: 2.5rem;
+  }
+
+  .repo-crumb {
+    height: 2rem;
+  }
+
+  .repo-folders {
+    height: 15rem;
+  }
+
+  .repo-path,
+  .repo-open button {
+    height: 2.5rem;
+    font-size: var(--text-title);
+  }
+
+  .home-repo {
+    min-height: 2.75rem;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--line);
+  }
+
+  #inspector {
+    position: fixed;
+    z-index: 20;
+    grid-area: auto;
+    inset: 2.75rem 0 4.75rem;
+    width: auto;
+    border-left: 0;
+  }
+
+  .statusbar > span:not(.last) {
+    display: none;
+  }
+
+  #panel-text {
+    overflow-wrap: anywhere;
+  }
+
+  .map {
+    min-width: 0;
+  }
+
+  .seg > button {
+    padding: 0 var(--space-2);
+  }
+
+  .legend {
+    display: none;
+  }
+}
+
+@media (width < 480px) {
+  .brand-name {
+    font-size: var(--text-label);
+    --track-wordmark: 0.1em;
+  }
+}

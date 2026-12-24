@@ -1,0 +1,112 @@
+import { realpathSync } from 'node:fs';
+import path from 'node:path';
+import { createInterface } from 'node:readline';
+import { runChecks } from '../index.mjs';
+import { summarize } from '../registry.mjs';
+import { modelCheck } from '../runtime/model-check.mjs';
+import { planUsage, providerSet } from '../runtime/runtime.mjs';
+import { recordQuality } from '../quality/quality-history.mjs';
+import { checkoutOf } from '../architecture/checkout.mjs';
+import { execAll, result } from './shared.mjs';
+
+const FAST_MS = 5 * 60e3;
+const TICK_MS = 10e3;
+function qualityDraw(root, { exec, now }) {
+  let drawn = null;
+  let drawing = false;
+  const draw = async () => {
+    const checkout = await checkoutOf(root, undefined, exec);
+    if (!checkout || checkout.stamp === drawn) {
+      return;
+    }
+    drawn = checkout.stamp;
+    await recordQuality({ root, exec, now, checkout });
+  };
+  const redraw = () => {
+    if (drawing) {
+      return;
+    }
+    drawing = true;
+    draw()
+      .catch((error) => {
+        process.stderr.write(`quality record of the checkout: ${error.message}\n`);
+      })
+      .finally(() => {
+        drawing = false;
+      });
+  };
+  return redraw;
+}
+
+function usageOf(root, exec) {
+  return providerSet(root).map((provider) => {
+    try {
+      return Object.assign({ provider }, planUsage(root, { exec, provider }));
+    } catch (error) {
+      return Object.assign({ provider }, result('skip', String(error.stderr || error.message || error).trim()));
+    }
+  });
+}
+
+export function scheduleChecks({ root, exec = execAll, now = Date.now }) {
+  const redraw = qualityDraw(root, { exec, now });
+  const models = modelCheck(root);
+  let fast = [];
+  let warnings = [];
+  let harnesses = [];
+  let usage = [];
+  let fastAt = null;
+  const tick = (again = false) => {
+    const at = now();
+    if (again || fastAt === null || at - fastAt >= FAST_MS) {
+      fastAt = at;
+      ({ checks: fast, warnings, harnesses } = runChecks({ root, exec, now }));
+      usage = usageOf(root, exec);
+    }
+    redraw();
+    models.tick();
+  };
+  const run = (provider, check) => {
+    if (check === 'model-check') {
+      void models.run(provider);
+    }
+  };
+  const all = () => (fast.length > 0 ? [...fast, ...models.checks()] : []);
+  const outcome = () => ({ ...summarize(all()), warnings, harnesses, usage });
+  return { tick, run, result: outcome };
+}
+
+function isMain() {
+  if (!process.argv[1]) {
+    return false;
+  }
+  try {
+    return realpathSync(import.meta.filename) === realpathSync(path.resolve(process.argv[1]));
+  } catch {
+    return false;
+  }
+}
+
+if (isMain()) {
+  const checks = scheduleChecks({ root: path.resolve(process.argv[2] ?? '.') });
+  let sent = '';
+  const step = (again) => {
+    checks.tick(again);
+    const text = JSON.stringify(checks.result());
+    if (again || text !== sent) {
+      sent = text;
+      process.stdout.write(`${text}\n`);
+    }
+  };
+  step(false);
+  setInterval(() => step(false), TICK_MS);
+  createInterface({ input: process.stdin })
+    .on('line', (line) => {
+      if (line.startsWith('run ')) {
+        const [provider, check] = line.slice(4).split(' ');
+        checks.run(provider, check);
+      }
+      step(true);
+    })
+    .on('close', () => process.exit(0));
+}

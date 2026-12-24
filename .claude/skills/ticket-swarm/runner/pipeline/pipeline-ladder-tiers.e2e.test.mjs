@@ -1,0 +1,44 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { OPTIONS, fails, runSwarm, withLadder, tiers, closed } from '../../fixtures/pipeline-ladder-harness.mjs';
+
+void test('a pinned role keeps its model while the effort and the other roles climb', OPTIONS, async (t) => {
+  const pipeline = withLadder({ pin: { reviewer: 'tier1' } });
+  const run = await runSwarm(t, { pipeline, verdicts: fails(1) });
+  closed(run);
+  assert.deepEqual(tiers(run, 'reviewer'), ['haiku medium', 'haiku high'], run.log);
+  assert.deepEqual(tiers(run, 'coder'), ['sonnet medium', 'sonnet high']);
+});
+
+void test('the pin of the file wins over roleModels of the board', OPTIONS, async (t) => {
+  const pipeline = withLadder({ pin: { coder: 'tier3' } });
+  const run = await runSwarm(t, {
+    pipeline,
+    board: { roleModels: { coder: 'tier1', tester: 'tier1' } },
+  });
+  closed(run);
+  assert.deepEqual(tiers(run, 'coder'), ['opus medium'], run.log);
+  assert.deepEqual(tiers(run, 'tester'), ['sonnet medium'], 'the file has a pin, so the board pins no role');
+});
+
+void test('with no file, roleModels of the board still pins a role', OPTIONS, async (t) => {
+  const run = await runSwarm(t, { board: { roleModels: { tester: 'tier1' } } });
+  closed(run);
+  assert.deepEqual(tiers(run, 'tester'), ['haiku medium'], run.log);
+  assert.deepEqual(tiers(run, 'coder'), ['sonnet medium']);
+});
+
+void test('the tiers are the models and efforts of the file', OPTIONS, async (t) => {
+  const pipeline = withLadder({ models: ['tier2', 'tier3'], efforts: ['high', 'xhigh'] });
+  const run = await runSwarm(t, { pipeline, verdicts: fails(3) });
+  closed(run);
+  assert.deepEqual(tiers(run, 'coder'), ['sonnet high', 'sonnet xhigh', 'opus high', 'opus xhigh'], run.log);
+});
+
+void test('the ladder of the file is exhausted after its last tier', OPTIONS, async (t) => {
+  const pipeline = withLadder({ models: ['tier2'], efforts: ['medium', 'high'] });
+  const run = await runSwarm(t, { pipeline, verdicts: fails(2) });
+  assert.deepEqual(tiers(run, 'coder'), ['sonnet medium', 'sonnet high'], run.log);
+  assert.equal(run.state.phase, 'exhausted', run.log);
+  assert.equal(run.tracker.is.state, 'OPEN');
+});

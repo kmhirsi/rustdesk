@@ -1,0 +1,135 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { architectureOf, recordArchitecture } from '../../health/architecture-record.mjs';
+import { runCoverage } from '../../health/coverage-record.mjs';
+import { execFile, lensesOf, recordsAt } from '../../health/index.mjs';
+import { guard, reply } from '../server/webui-http.mjs';
+import { git } from '../model/webui-git.mjs';
+import { checkoutOf } from '../../health/architecture/checkout.mjs';
+
+const KEPT_MOST = 6;
+const kept = new Map();
+const making = new Map();
+
+function keep(key, snapshot) {
+  kept.delete(key);
+  kept.set(key, snapshot);
+  while (kept.size > KEPT_MOST) {
+    kept.delete(kept.keys().next().value);
+  }
+}
+
+async function shaOf(root, exec, ref) {
+  try {
+    const out = await exec('git', ['-C', root, 'rev-parse', '--verify', '--quiet', `${ref}^{commit}`]);
+    return String(out ?? '').trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+async function makeSnapshot(root, exec, sha, checkout) {
+  if (checkout) {
+    return recordArchitecture({ root, exec, checkout });
+  }
+  return sha ? architectureOf(root, { exec, sha }) : recordArchitecture({ root, exec });
+}
+
+function unknownBranch(branch) {
+  const error = new Error(`There is no local branch ${JSON.stringify(String(branch))}.`);
+  error.status = 400;
+  return error;
+}
+
+export async function codebaseOf(root, { exec = execFile, branch = null } = {}) {
+  if (branch !== null && !(await branchesOf(root))?.branches.some((one) => one.name === branch)) {
+    throw unknownBranch(branch);
+  }
+  const at = await shaOf(root, exec, branch === null ? 'HEAD' : `refs/heads/${branch}`);
+  const checkout = branch === null ? await checkoutOf(root, at, exec) : null;
+  const sha = checkout?.stamp ?? at;
+  const key = `${root}\n${sha}`;
+  if (sha && kept.has(key)) {
+    const snapshot = kept.get(key);
+    keep(key, snapshot);
+    return snapshot;
+  }
+  if (!making.has(key)) {
+    const made = makeSnapshot(root, exec, sha, checkout).finally(() => making.delete(key));
+    making.set(key, made);
+  }
+  const snapshot = await making.get(key);
+  if (snapshot.sha) {
+    keep(key, snapshot);
+  }
+  return snapshot;
+}
+
+export async function branchesOf(root) {
+  if (!existsSync(path.join(root, '.git'))) {
+    return null;
+  }
+  const listed = await git(root, 'for-each-ref', '--format=%(refname:short)%09%(objectname)', 'refs/heads/');
+  const branches = listed
+    .split(/\r?\n/u)
+    .filter(Boolean)
+    .map((row) => {
+      const [name, sha] = row.split('\t');
+      return { name, sha };
+    });
+  const current = (await git(root, 'symbolic-ref', '--quiet', '--short', 'HEAD')).trim() || null;
+  const sha = (await git(root, 'rev-parse', '--verify', '--quiet', 'HEAD^{commit}')).trim() || null;
+  const origin = await git(root, 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD');
+  const named = origin.trim().replace(/^origin\//u, '') || 'main';
+  return { sha, current, default: branches.some((one) => one.name === named) ? named : null, branches };
+}
+
+export async function headOf(root) {
+  const head = await branchesOf(root);
+  return head && { ...head, work: (await checkoutOf(root, head.sha))?.stamp ?? head.sha };
+}
+
+export function branchesRoute({ root }) {
+  return async ({ res }) => {
+    try {
+      reply(res, 200, (await branchesOf(root)) ?? { sha: null, current: null, default: null, branches: [] });
+    } catch (error) {
+      reply(res, 500, { error: error.message });
+    }
+  };
+}
+
+export function servedOf(root, snapshot, branch = null) {
+  const records = recordsAt(root, snapshot);
+  const lenses = lensesOf(snapshot, { records });
+  const rows = records[0]?.files ?? [];
+  const fileStates = Object.fromEntries(
+    rows.map(({ file, grade, coverage, issues, churn }) => [file, { grade, coverage, issues, churn }]),
+  );
+  return { ...snapshot, branch, lenses, fileStates };
+}
+
+export function codebaseRoute({ root, exec = execFile }) {
+  return async ({ res, url }) => {
+    try {
+      const branch = url?.searchParams.get('branch') || null;
+      const snapshot = await codebaseOf(root, { exec, branch });
+      reply(res, 200, servedOf(root, snapshot, branch));
+    } catch (error) {
+      reply(res, error.status ?? 500, { error: error.message });
+    }
+  };
+}
+
+export function coverageRoute({ root, changed }) {
+  return async (req, res) => {
+    try {
+      guard(req, `http://127.0.0.1:${req.socket.localPort}`);
+      const { coverageNote } = await runCoverage(root);
+      changed?.();
+      reply(res, 200, { note: coverageNote });
+    } catch (error) {
+      reply(res, error.status ?? 500, { error: error.message });
+    }
+  };
+}

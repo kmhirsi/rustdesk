@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fast gate: rustfmt on the staged Rust files only (the repo is not fmt-clean yet).
+# Lint and tests run in CI and in swarm.checks.
+files=$(git diff --cached --name-only --diff-filter=ACM -- '*.rs' ':!.claude')
+[ -z "$files" ] || echo "$files" | xargs rustfmt --check --edition 2021

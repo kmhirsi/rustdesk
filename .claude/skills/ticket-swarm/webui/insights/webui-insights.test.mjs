@@ -1,0 +1,405 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, promises, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { insights } from './webui-insights.mjs';
+import { startServer } from '../server/webui-server.mjs';
+import { noteRepo } from '../home/webui-repos.mjs';
+
+const HOUR = 3600e3;
+const DAY = 24 * HOUR;
+const NOON1 = Date.parse('2026-11-10T12:00:00Z');
+const NOON2 = Date.parse('2026-11-12T12:00:00Z');
+const DAY2_START = Date.parse('2026-11-11T00:00:00Z');
+const at = (ms) => new Date(ms).toISOString();
+
+function numbers(x) {
+  if (typeof x === 'number') {
+    return [x];
+  }
+  return x && typeof x === 'object' ? Object.values(x).flatMap((v) => numbers(v)) : [];
+}
+const has = (x, n) => numbers(x).some((v) => Math.abs(v - n) < 1e-9);
+const total = (xs) => xs.reduce((a, b) => a + b, 0);
+const buckets = (x) =>
+  (Array.isArray(x) ? x : Object.values(x)).map((b) => (typeof b === 'number' ? b : numbers(b).at(-1)));
+
+const round = (over) => ({
+  round: 1,
+  tier: { model: 'tier1', effort: 'medium' },
+  verdict: 'pass',
+  stage: null,
+  startedAt: at(NOON1),
+  endedAt: at(NOON1 + 1000),
+  agents: [],
+  gates: [],
+  findings: [],
+  ...over,
+});
+
+const usage = [
+  {
+    t: at(NOON1),
+    key: 'p1',
+    ticket: 1,
+    role: 'coder',
+    model: 'tier1',
+    effort: 'medium',
+    costUsd: 1,
+    usage: { input: 100, output: 50 },
+  },
+  {
+    t: at(NOON1 + 5 * 60e3),
+    key: 'p1',
+    ticket: 2,
+    role: 'coder',
+    model: 'tier1',
+    effort: 'medium',
+    costUsd: 3,
+    usage: { input: 300, output: 100 },
+  },
+  {
+    t: at(NOON2),
+    key: 'p1',
+    ticket: 2,
+    role: 'tester',
+    model: 'tier2',
+    effort: 'medium',
+    costUsd: 2,
+    usage: { input: 200, output: 0 },
+  },
+  {
+    t: at(NOON2 + 30 * 60e3),
+    key: 'p1',
+    ticket: 3,
+    role: 'coder',
+    model: 'tier1',
+    effort: 'medium',
+    costUsd: 4,
+    usage: { input: 500, output: 0 },
+  },
+];
+
+const rounds = [
+  round({ agents: [{ role: 'coder', model: 'tier1', effort: 'medium', ms: 1000, costUsd: 1 }] }),
+  round({
+    round: 1,
+    verdict: 'fail',
+    stage: 'review',
+    startedAt: at(NOON1 + 5 * 60e3),
+    agents: [{ role: 'coder', model: 'tier1', effort: 'medium', ms: 1000, costUsd: 3 }],
+    findings: [{ role: 'reviewer', severity: 'small', text: 'a.ts:1: unclear' }],
+  }),
+  round({
+    round: 2,
+    tier: { model: 'tier2', effort: 'medium' },
+    startedAt: at(NOON2),
+    agents: [{ role: 'tester', model: 'tier2', effort: 'medium', ms: 1000, costUsd: 2 }],
+  }),
+  round({
+    round: 1,
+    verdict: 'fail',
+    stage: 'gates',
+    startedAt: at(NOON2 + 30 * 60e3),
+    agents: [{ role: 'coder', model: 'tier1', effort: 'medium', ms: 1000, costUsd: 4 }],
+  }),
+  round({ round: 2, verdict: 'fail', stage: 'gates', startedAt: at(NOON2 + 45 * 60e3) }),
+];
+
+const ROWS = [
+  { t: at(NOON1 + 10 * 60e3), key: 'p1', ticket: 1, round: 1, planned: 'tier1', passed: 'tier1', landed: true },
+  { t: at(NOON2), key: 'p1', ticket: 2, round: 2, planned: 'tier1', passed: 'tier2', landed: true },
+];
+
+const scene = (over = {}) => ({ usage, rows: ROWS, history: rounds, from: NOON1 - DAY, to: NOON2 + DAY, ...over });
+
+void test('the six tiles: spend, landed, first-pass rate, rounds to PASS, cost per landed ticket, wasted spend', () => {
+  const { tiles } = insights(scene());
+  for (const n of [10, 2, 1.5, 5, 7]) {
+    assert.ok(has(tiles, n), `a tile shows ${n}`);
+  }
+  assert.ok(has(tiles, 0.5) || has(tiles, 50), 'a tile shows the first-pass rate of 1 in 2');
+});
+
+void test('spend per day is split by model', () => {
+  const { spendByDay } = insights(scene());
+  const shown = JSON.stringify(spendByDay);
+  assert.ok(shown.includes('tier1') && shown.includes('tier2'), 'both tiers appear');
+  assert.ok(has(spendByDay, 4) && has(spendByDay, 2), 'the spend of each model on each day');
+});
+
+void test('the passing round counts round 1, 2, 3, 4 and 5+', () => {
+  const { passRound } = insights(scene());
+  assert.deepEqual(buckets(passRound), [1, 1, 0, 0, 0]);
+});
+
+void test('the causes of failed rounds are sorted, most first', () => {
+  const { causes } = insights(scene());
+  const shown = JSON.stringify(causes);
+  assert.ok(shown.includes('gates') && shown.includes('review'), 'both stages appear');
+  assert.ok(shown.indexOf('gates') < shown.indexOf('review'), 'gates (2 failures) comes before review (1)');
+  assert.ok(has(causes, 2) && has(causes, 1), 'the counts of the causes');
+});
+
+void test('the planned against the passed model is a 3 by 3 table of counts', () => {
+  const { plannedPassed } = insights(scene());
+  const cells = numbers(plannedPassed);
+  assert.equal(cells.length, 9, 'nine cells');
+  assert.equal(total(cells), 2, 'two passed tickets are counted');
+});
+
+void test('tokens per agent run are given by role, with the mean', () => {
+  const { tokensByRole } = insights(scene());
+  const shown = JSON.stringify(tokensByRole);
+  assert.ok(shown.includes('coder') && shown.includes('tester'), 'both roles appear');
+  assert.ok(has(tokensByRole, 350), 'the coder mean');
+  assert.ok(has(tokensByRole, 200), 'the tester mean');
+});
+
+void test('the range cuts the usage and the rounds by their time', () => {
+  const { tiles } = insights(scene({ from: DAY2_START, to: NOON2 + DAY }));
+  assert.ok(has(tiles, 6), 'only the spend of day 2 (2 + 4)');
+  assert.ok(!has(tiles, 10), 'the day 1 spend is out of the range');
+});
+
+void test('empty data gives zeros, not NaN', () => {
+  const out = insights({ usage: [], rows: [], history: [], from: 0, to: NOON2 });
+  for (const key of ['tiles', 'spendByDay', 'passRound', 'causes', 'plannedPassed', 'tokensByRole']) {
+    assert.ok(out[key] !== undefined, `${key} is there`);
+    assert.ok(
+      numbers(out[key]).every((v) => v === 0),
+      `${key} holds only zeros`,
+    );
+  }
+  assert.deepEqual(out.lockWaits, []);
+});
+
+const two = (n) => String(n).padStart(2, '0');
+
+const localDay = (ms) => {
+  const d = new Date(ms);
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+};
+
+const lockRecord = (ms, waitedMs, over = {}) => ({
+  t: at(ms),
+  name: 'gates',
+  ticket: 1,
+  by: 'runner',
+  role: null,
+  waitedMs,
+  heldMs: 1000,
+  cmd: 'npm test',
+  ...over,
+});
+
+const LOCKS = [
+  lockRecord(NOON1, 60_000),
+  lockRecord(NOON1 + 60e3, 120_000, { name: 'browser', by: 'agent', role: 'coder' }),
+  lockRecord(NOON2, 30_000, { ticket: null }),
+];
+
+void test('the lock waits are summed and counted per local day, oldest first', () => {
+  const { lockWaits } = insights(scene({ locks: LOCKS.toReversed() }));
+  assert.deepEqual(lockWaits, [
+    { day: localDay(NOON1), waitedMs: 180_000, count: 2 },
+    { day: localDay(NOON2), waitedMs: 30_000, count: 1 },
+  ]);
+});
+
+void test('the lock waits keep to the range', () => {
+  const { lockWaits } = insights(scene({ locks: LOCKS, from: DAY2_START }));
+  assert.deepEqual(lockWaits, [{ day: localDay(NOON2), waitedMs: 30_000, count: 1 }]);
+});
+
+void test('GET /insights reads the lock waits of the repo', async (t) => {
+  const root = repo(t, [], []);
+  const records = [lockRecord(Date.now() - HOUR, 45_000), lockRecord(Date.now() - 60 * DAY, 99_000)];
+  const file = path.join(root, '.claude', 'swarm', 'locks.jsonl');
+  writeFileSync(file, records.map((r) => `${JSON.stringify(r)}\n`).join(''));
+  const get = await serve(t, root);
+  const { body } = await get('/insights?range=24h&scope=repo');
+  assert.deepEqual(
+    body.lockWaits.map(({ waitedMs, count }) => ({ waitedMs, count })),
+    [{ waitedMs: 45_000, count: 1 }],
+  );
+});
+
+void test('GET /insights with no lock record gives no lock wait', async (t) => {
+  const get = await serve(t, repo(t, [], []));
+  const { body } = await get('/insights?range=30d&scope=repo');
+  assert.deepEqual(body.lockWaits, []);
+});
+
+const unused = () => {
+  throw new Error('the insights route starts no command');
+};
+
+function repo(t, records, history) {
+  const root = mkdtempSync(path.join(tmpdir(), 'insights-'));
+  t.after(async () => {
+    await promises.rm(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  });
+  const dir = path.join(root, '.claude', 'swarm');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(path.join(dir, 'usage.jsonl'), records.map((r) => `${JSON.stringify(r)}\n`).join(''));
+  writeFileSync(
+    path.join(dir, 'p1.json'),
+    JSON.stringify({ key: 'p1', base: 'main', tickets: { 1: { n: 1, phase: 'done', rounds: 1, history } } }),
+  );
+  return root;
+}
+
+function homeOf(t) {
+  const home = mkdtempSync(path.join(tmpdir(), 'insights-home-'));
+  t.after(async () => {
+    await promises.rm(home, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  });
+  return home;
+}
+
+async function serve(t, root, home = homeOf(t)) {
+  const server = await startServer({ root, port: 0, exec: unused, spawn: unused, home });
+  t.after(() => server.close());
+  await server.loaded();
+  const url = server.url.replace(/\/$/u, '');
+  return async (route) => {
+    const response = await fetch(`${url}${route}`, { signal: AbortSignal.timeout(10e3) });
+    return { status: response.status, body: await response.json() };
+  };
+}
+
+const now = Date.now();
+const recent = [
+  {
+    t: at(now - HOUR),
+    key: 'p1',
+    ticket: 1,
+    role: 'coder',
+    model: 'tier1',
+    effort: 'medium',
+    costUsd: 10,
+    usage: { input: 10, output: 0 },
+  },
+];
+const old = {
+  t: at(now - 60 * DAY),
+  key: 'p1',
+  ticket: 0,
+  role: 'coder',
+  model: 'tier1',
+  effort: 'medium',
+  costUsd: 100,
+  usage: { input: 1, output: 0 },
+};
+const oneRound = [round({ startedAt: at(now - HOUR), endedAt: at(now - HOUR + 1000), agents: [] })];
+
+void test('GET /insights answers each range with the tiles and the blocks', async (t) => {
+  const get = await serve(t, repo(t, [...recent, old], oneRound));
+  for await (const range of ['24h', '7d', '30d', 'all']) {
+    const { status, body } = await get(`/insights?range=${range}&scope=repo`);
+    assert.equal(status, 200, range);
+    for (const key of ['tiles', 'spendByDay', 'passRound', 'causes', 'plannedPassed', 'tokensByRole']) {
+      assert.ok(body[key] !== undefined, `${range}: ${key}`);
+    }
+  }
+});
+
+void test('GET /insights cuts the spend at the range: 24 h leaves out the record of 60 days ago', async (t) => {
+  const get = await serve(t, repo(t, [...recent, old], oneRound));
+  const day = await get('/insights?range=24h&scope=repo');
+  assert.ok(has(day.body.tiles, 10), '24 h shows the recent spend');
+  assert.ok(!has(day.body.tiles, 110), '24 h leaves out the old spend');
+  const every = await get('/insights?range=all&scope=repo');
+  assert.ok(has(every.body.tiles, 110), 'all shows both records');
+});
+
+void test('GET /insights with scope=all sums every repo of the Home list; scope=repo reads this repo only', async (t) => {
+  const home = homeOf(t);
+  const other = repo(t, [{ ...recent[0], costUsd: 5 }], oneRound);
+  noteRepo({ home, root: other, port: 5999 });
+  const get = await serve(t, repo(t, recent, oneRound), home);
+  const all = await get('/insights?range=7d&scope=all');
+  assert.equal(all.status, 200);
+  assert.ok(has(all.body.tiles, 15), 'both repos: 10 + 5');
+  const one = await get('/insights?range=7d&scope=repo');
+  assert.ok(has(one.body.tiles, 10), 'this repo: 10');
+  assert.ok(!has(one.body.tiles, 15), 'this repo leaves the other out');
+});
+
+void test('GET /insights rejects an unknown scope', async (t) => {
+  const get = await serve(t, repo(t, [], []));
+  const { status } = await get('/insights?range=7d&scope=org');
+  assert.equal(status, 400);
+});
+
+void test('GET /insights in an empty repo gives zeros', async (t) => {
+  const get = await serve(t, repo(t, [], []));
+  const { status, body } = await get('/insights?range=30d&scope=repo');
+  assert.equal(status, 200);
+  assert.ok(
+    numbers(body.tiles).every((v) => v === 0),
+    'every tile is zero',
+  );
+});
+
+const RESET_CLAUDE = '2026-11-12T17:00:00.000Z';
+const RESET_AGY = '2026-11-13T09:00:00.000Z';
+const limit = (utilization, resetsAt) => ({ status: 'allowed', utilization, resetsAt });
+const run = (ms, over) => ({ t: at(ms), key: 'p1', ticket: 1, role: 'coder', ...over });
+const twoProviders = ({ claudeReset = RESET_CLAUDE, agyReset = RESET_AGY } = {}) => [
+  run(NOON2, { model: 'tier1', costUsd: 1, usage: { input: 10 }, rateLimit: limit(0.99, claudeReset) }),
+  run(NOON2 + 1000, {
+    provider: 'claude',
+    model: 'tier2',
+    costUsd: 2,
+    usage: { input: 20 },
+    rateLimit: limit(0.4, claudeReset),
+  }),
+  run(NOON2 + 2000, {
+    provider: 'antigravity',
+    model: 'gemini',
+    costUsd: 5,
+    usage: { input: 70 },
+    rateLimit: limit(0.8, agyReset),
+  }),
+];
+
+function entriesOf(x, name) {
+  if (!x || typeof x !== 'object') {
+    return [];
+  }
+  const own = Object.values(x).includes(name) ? [x] : [];
+  const keyed = x[name] && typeof x[name] === 'object' ? [x[name]] : [];
+  return [...own, ...keyed, ...Object.values(x).flatMap((v) => entriesOf(v, name))];
+}
+
+void test('the insights give one usage entry for each Provider: spend, tokens and the newest rate limit', () => {
+  const out = insights({ usage: twoProviders(), from: NOON1, to: NOON2 + DAY });
+  for (const [name, figures, reset] of [
+    ['claude', [3, 30, 0.4], RESET_CLAUDE],
+    ['antigravity', [5, 70, 0.8], RESET_AGY],
+  ]) {
+    const full = entriesOf(out, name).filter((e) => figures.every((n) => has(e, n)));
+    assert.ok(full.length > 0, `${name}: an entry with spend, tokens and used share ${figures.join(', ')}`);
+    assert.ok(
+      full.some((e) => JSON.stringify(e).includes(reset) || has(e, Date.parse(reset))),
+      `${name}: the entry has its reset time`,
+    );
+    assert.ok(!full.every((e) => has(e, 0.99)), `${name}: an older rate limit is not shown`);
+  }
+  assert.equal(out.tiles.find((x) => x.id === 'spend').value, 8, 'the merged total is the sum of both');
+});
+
+void test('the spend per day carries each Provider and each model', () => {
+  const { spendByDay } = insights({ usage: twoProviders(), from: NOON1, to: NOON2 + DAY });
+  assert.equal(spendByDay.length, 1);
+  const [day] = spendByDay;
+  assert.equal(day.costUsd, 8);
+  const shown = JSON.stringify(day);
+  for (const name of ['claude', 'antigravity', 'tier1', 'tier2', 'gemini']) {
+    assert.ok(shown.includes(name), `the day names ${name}`);
+  }
+  assert.ok(has(day, 3) && has(day, 5), 'the spend of each Provider on the day');
+});

@@ -1,0 +1,454 @@
+import { perform } from './actions.mjs';
+import { alarm, listenAudio } from './alarm.mjs';
+import { diffModel, passedWords } from '../views/map/changes.mjs';
+import { drawCue } from '../views/execution/cue.mjs';
+import { commandBox } from './command-box.mjs';
+import { openDelegate } from '../views/feature/delegate.mjs';
+import { drawInboxTray } from './inbox-tray.mjs';
+import { focusMark, listenKeys } from './keys.mjs';
+import { h, icon } from './dom.mjs';
+import { hold, listenPresses } from './pressed.mjs';
+import { drawProviderMenu } from './provider-menu.mjs';
+import { branchMenu, drawBranchButton, drawBranchNote } from './branch-menu.mjs';
+import { repoMenu } from './repo-menu.mjs';
+import { jobs, kick, onJobs, stopJob, watchJobs } from './jobs.mjs';
+import { TURBO_WARNING } from '../views/feature/provider-pick.mjs';
+import { popQuestions } from '../views/inbox/question-popup.mjs';
+import { VIEWS, parseHash } from './router.mjs';
+import { leave } from './transition.mjs';
+import { petDraft, petUpdate } from './pet.mjs';
+import { orbitRoute, orbitTakes, orbitUpdate, planner } from './orbit.mjs';
+import { drawUsagePanel } from './usage-panel.mjs';
+import { sourceRead, viewReady } from '../../server/webui-ready.mjs';
+import { eventTime, healthMark, inboxCount, lead, pipelineDirty, refreshState, statusTexts } from './status.mjs';
+import { failureOf, refusalWords } from './failure.mjs';
+
+const byId = (id) => document.querySelector(`#${id}`);
+const state = {
+  model: null,
+  route: parseHash(location.hash),
+  tab: 'log',
+  actions: new Map(),
+  focus: null,
+  refreshing: false,
+};
+const stream = { source: null, key: undefined, text: null };
+let drawn = null;
+const viewModule = (name) => import(`../views/${name}/${name}.mjs`);
+
+const failures = (name, n) =>
+  [...state.actions.values()].filter((one) => one.action === name && one.n === n && one.done && one.code !== 0).length;
+
+const navigation = () => ({
+  ...state.route,
+  go: (hash) => {
+    location.hash = hash;
+  },
+  inspector: byId('inspector'),
+  jobs: { list: jobs, kick, on: onJobs, stop: stopJob },
+  planner,
+  post,
+  failures,
+  draft: (text) => petDraft(text),
+  redraw: () => void renderView(),
+});
+
+async function renderView() {
+  const { route } = state;
+  const module = await viewModule(route.view);
+  if (route !== state.route) {
+    return;
+  }
+  const view = byId('view');
+  const entered = drawn === route ? null : leave(view, drawn, route);
+  drawn = route;
+  view.dataset.view = route.view;
+  drawBranchNote(byId('branch-note'), state.model?.webui.head, route.view, { changed: branchChanged });
+  const mark = focusMark(view);
+  module.render(view, state.model, navigation());
+  entered?.();
+  const wanted = state.focus
+    ? view.querySelector(`:is(.mini, .node, .ex-card)[data-n="${CSS.escape(state.focus)}"]`)
+    : null;
+  if (wanted) {
+    state.focus = null;
+    wanted.focus();
+  } else if (mark) {
+    view.querySelector(mark)?.focus({ preventScroll: true });
+  }
+  if (state.model && viewReady(route.view, state.model.webui)) {
+    document.body.dataset.ready = '';
+  }
+}
+
+setInterval(() => {
+  if (['map', 'feature'].includes(state.route.view) && document.title !== 'Delamain') {
+    void renderView();
+  }
+}, 30e3);
+
+function markActivity() {
+  const { view } = state.route;
+  const current = view === 'feature' ? 'map' : view;
+  for (const link of document.querySelectorAll('.activity a')) {
+    if (link.hash === `#${current}`) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+}
+
+function inboxBadges(count) {
+  for (const el of document.querySelectorAll('.inbox-count')) {
+    el.textContent = count;
+    el.hidden = count === 0;
+  }
+  byId('inbox-bell').setAttribute('aria-label', count > 0 ? `Inbox, ${count} need you` : 'Inbox');
+}
+
+function renderHealth(mark, pending) {
+  const count = byId('health-count');
+  count.hidden = !mark && !pending;
+  count.textContent = mark?.count ?? (pending ? '…' : '');
+  count.dataset.tone = mark?.tone ?? '';
+  const title = pending ? 'Health: not checked yet' : 'Health';
+  count.parentElement.title = mark ? `Health ${mark.count} set up: ${mark.text}` : title;
+}
+
+function renderRefresh() {
+  const webui = state.model?.webui;
+  const { disabled, text, failed, time } = refreshState(webui);
+  const button = byId('refresh');
+  button.disabled = disabled || state.refreshing;
+  button.title = [text, webui?.read?.error, 'Read GitHub and git again'].filter(Boolean).join(' · ');
+  button.dataset.failed = String(failed);
+  byId('refresh-time').textContent = time;
+}
+
+async function refresh() {
+  state.refreshing = true;
+  renderRefresh();
+  await post('/refresh', {});
+  state.refreshing = false;
+  renderRefresh();
+}
+
+function renderBars() {
+  const { model } = state;
+  renderRefresh();
+  const folder = model?.webui.root?.split(/[\\/]/u).findLast(Boolean);
+  byId('repo-name').textContent = model?.webui.repo || folder || 'Repos';
+  drawBranchButton(byId('branch-name'), model?.webui.head);
+  byId('brand').dataset.live = String((model?.status?.live ?? 0) > 0);
+  inboxBadges(inboxCount(model));
+  drawInboxTray(byId('inbox-tray'), model, { post });
+  const read = model?.webui.read;
+  renderHealth(healthMark(model), Boolean(read?.sources) && !sourceRead('health', read));
+  byId('status-pipeline').hidden = !pipelineDirty(model);
+  const originError = model?.webui.originError ?? null;
+  byId('status-origin').hidden = !originError;
+  byId('status-origin').title = originError ?? '';
+  const first = lead(model);
+  byId('lead').dataset.tone = first.tone;
+  byId('lead').hidden = first.tone !== 'red';
+  byId('lead-text').textContent = first.text;
+  const { share, usageName, provider: badgeText, ...texts } = statusTexts(model);
+  for (const [name, text] of Object.entries(texts)) {
+    byId(`status-${name}`).textContent = text;
+  }
+  renderBadge(model, badgeText, { share, usageName });
+}
+
+function renderBadge(model, text, { share, usageName }) {
+  const badgeEl = byId('status-provider');
+  const id = model?.provider?.id ?? 'claude';
+  if (badgeEl.dataset.provider !== id) {
+    byId('status-logo').replaceChildren(icon(`provider-${id}`));
+  }
+  badgeEl.dataset.provider = id;
+  byId('status-provider-name').textContent = text;
+  const turbo = model?.provider?.mode === 'turbo';
+  badgeEl.dataset.mode = model?.provider?.mode ?? '';
+  const panel = drawUsagePanel(byId('usage-panel'), model);
+  drawProviderMenu(byId('provider-choice'), model, post);
+  const used = panel.badge ?? share;
+  const percent = `${Math.round((used ?? 0) * 100)}%`;
+  byId('usage').hidden = used === null;
+  byId('usage-text').hidden = used === null;
+  byId('usage').style.setProperty('--used', percent);
+  const tones = [
+    [0.9, 'red'],
+    [0.75, 'amber'],
+    [0, 'blue'],
+  ];
+  byId('usage').dataset.tone = tones.find(([from]) => (used ?? 0) >= from)[1];
+  byId('usage-text').textContent = percent;
+  const whose = panel.badge === null && usageName ? `${usageName} plan` : 'Plan';
+  badgeEl.title = turbo
+    ? TURBO_WARNING
+    : `${used === null ? 'Plan usage' : `${whose} ${percent} used`} · the default Provider`;
+}
+
+const logText = () =>
+  (state.model?.run?.events ?? [])
+    .map(({ t, ticket, text }) => `${eventTime(t)} ${ticket ? `#${ticket} ` : ''}${text}`)
+    .join('\n');
+
+const outputText = () =>
+  Array.from(state.actions.values(), ({ action, n, done, code, out }) => {
+    const end = done ? `exit ${code}` : 'running';
+    return `${action}${n ? ` #${n}` : ''} (${end})\n${out}`;
+  }).join('\n');
+
+function renderPanel() {
+  for (const button of document.querySelectorAll('[data-tab]')) {
+    button.setAttribute('aria-selected', String(button.dataset.tab === state.tab));
+  }
+  const text = state.tab === 'log' ? logText() : outputText();
+  byId('panel-text').textContent = text || (state.tab === 'log' ? 'No log line.' : 'No output.');
+}
+
+function togglePanel() {
+  const panel = byId('panel');
+  panel.hidden = !panel.hidden;
+}
+
+function changeRoute() {
+  if (/^#\/?health\/quality(?:\?|$)/u.test(location.hash)) {
+    history.replaceState(null, '', '#codebase?lens=quality');
+  }
+  orbitRoute();
+  state.route = parseHash(location.hash);
+  state.focus = state.route.query.sel ?? null;
+  byId('inspector').replaceChildren();
+  byId('inspector').hidden = true;
+  orbitUpdate(state.model, navigation());
+  markActivity();
+  cue();
+  follow();
+  void renderView();
+}
+
+const post = (path, body) => hold(send(path, body));
+
+function notice(text, tone, withOutput) {
+  let box = document.querySelector('.toasts');
+  if (!box) {
+    box = h('div', { class: 'toasts', role: 'status' });
+    document.body.append(box);
+  }
+  const el = h('div', { class: 'toast', 'data-tone': tone }, `${text} `);
+  const close = () => el.remove();
+  if (withOutput) {
+    const show = h('button', { type: 'button' }, 'Show output');
+    show.addEventListener('click', () => {
+      byId('panel').hidden = false;
+      close();
+    });
+    el.append(show);
+  }
+  box.append(el);
+  setTimeout(close, withOutput ? 12_000 : 5000);
+}
+
+function jobToast({ head, stats, tone, href }) {
+  let box = document.querySelector('.toasts');
+  if (!box) {
+    box = h('div', { class: 'toasts', role: 'status' });
+    document.body.append(box);
+  }
+  const open = h('a', { href }, 'Open ›');
+  const el = h(
+    'div',
+    { class: 'toast toast-job', 'data-tone': tone },
+    h('p', {}, h('strong', {}, head), h('br'), h('span', {}, stats.join(' · '))),
+    open,
+  );
+  const close = () => el.remove();
+  open.addEventListener('click', close);
+  box.append(el);
+  setTimeout(close, 12_000);
+}
+
+const TAKEN = {
+  pause: 'Paused: the running agents stop now.',
+  drain: 'Finishing: the running agents finish, then the run ends.',
+  resume: 'Resumed.',
+  retry: 'Retry started.',
+  catchup: 'Catching up with the base branch.',
+  human: 'Your answer is on its way.',
+  land: 'The landing goes on.',
+  split: 'Split asked for: the new tickets show on the board when it is done.',
+};
+
+const FAILED = {
+  human: 'Your answer did not reach the ticket.',
+  land: 'The landing did not go on.',
+};
+
+async function send(path, body) {
+  let failure = null;
+  try {
+    const headers = { 'content-type': 'application/json' };
+    const response = await fetch(path, { method: 'POST', headers, body: JSON.stringify(body) });
+    if (!response.ok) {
+      const { error } = await response.json();
+      failure = { code: response.status, out: refusalWords(error) };
+    }
+  } catch (error) {
+    failure = { code: 1, out: failureOf(error) };
+  }
+  if (failure) {
+    const action = body.action ?? path.slice(1);
+    state.actions.set(`refused-${state.actions.size}`, { action, done: true, ...failure });
+    state.tab = 'output';
+    renderPanel();
+    notice(`${action} did not run.`, 'red', true);
+  } else if (body.action) {
+    notice(TAKEN[body.action] ?? `${body.action} sent.`, 'green', false);
+  }
+  return !failure;
+}
+
+const app = {
+  go: (hash) => {
+    location.hash = hash;
+  },
+  panel: togglePanel,
+  repos: () => byId('repo-menu').showPopover(),
+  branches: () => byId('branch-menu').showPopover(),
+  post: (path, body) => post(path, body),
+  delegate: (parent) => openDelegate(parent, { model: () => state.model }),
+  open: (url) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  },
+};
+
+function branchChanged() {
+  renderBars();
+  void renderView();
+}
+
+function listenCommands() {
+  const box = commandBox(() => state.model, app);
+  byId('command').addEventListener('click', () => box.open());
+  repoMenu(byId('repo-menu'));
+  watchJobs({ toast: jobToast });
+  branchMenu(byId('branch-menu'), { head: () => state.model?.webui.head, changed: branchChanged });
+  listenKeys({
+    view: () => state.route.view,
+    busy: () => box.isOpen() || Boolean(document.querySelector('dialog[open]:not(.question-popup)')),
+    perform: (action) => perform(action, { model: state.model, route: state.route, app, box }),
+  });
+}
+
+function listen() {
+  addEventListener('hashchange', changeRoute);
+  listenCommands();
+  byId('panel-close').addEventListener('click', togglePanel);
+  byId('refresh').addEventListener('click', () => void refresh());
+  for (const button of document.querySelectorAll('[data-tab]')) {
+    button.addEventListener('click', () => {
+      state.tab = button.dataset.tab;
+      renderPanel();
+    });
+  }
+}
+
+function cue() {
+  const { view, arg } = state.route;
+  drawCue(state.model, view === 'feature' ? Number(arg) : null);
+}
+
+function runOfRoute() {
+  const { view, arg } = state.route;
+  const key = `p${arg}`;
+  return view === 'feature' && state.model?.runs.some((r) => r.key === key) ? key : undefined;
+}
+
+function follow() {
+  const key = runOfRoute();
+  if (stream.source && key !== stream.key && (key === undefined || key !== state.model.webui.selected)) {
+    connect(key);
+  }
+}
+
+function connect(key) {
+  stream.source?.close();
+  const source = new EventSource(key ? `/events?${new URLSearchParams({ key })}` : '/events');
+  stream.source = source;
+  stream.key = key;
+  stream.text = null;
+  source.addEventListener('message', (e) => {
+    if (e.data === stream.text) {
+      return;
+    }
+    stream.text = e.data;
+    const prev = state.model;
+    state.model = JSON.parse(e.data);
+    for (const words of passedWords(diffModel(prev, state.model), state.model)) {
+      notice(words, 'green', false);
+    }
+    cue();
+    alarm(state.model);
+    renderBars();
+    renderPanel();
+    petUpdate(state.model);
+    orbitUpdate(state.model, navigation());
+    popQuestions(state.model, post, state.route, orbitTakes);
+    void renderView();
+    follow();
+  });
+  source.addEventListener('action', (e) => {
+    const action = JSON.parse(e.data);
+    state.actions.set(action.id, action);
+    renderPanel();
+    if (action.done && action.code !== 0) {
+      state.tab = 'output';
+      renderPanel();
+      notice(FAILED[action.action] ?? `${action.action} failed.`, 'red', true);
+      void renderView();
+    }
+  });
+}
+
+function warm(name) {
+  if (VIEWS.includes(name)) {
+    void viewModule(name).catch(() => {});
+  }
+}
+
+function preloadViews() {
+  document.querySelector('.activity')?.addEventListener('pointerover', (e) => {
+    warm(e.target.closest?.('a[href^="#"]')?.hash.slice(1));
+  });
+  document.querySelector('.activity')?.addEventListener('focusin', (e) => {
+    warm(e.target.closest?.('a[href^="#"]')?.hash.slice(1));
+  });
+  const idle = globalThis.requestIdleCallback ?? ((fn) => setTimeout(fn, 1500));
+  const all = () => {
+    if (document.body.dataset.ready === undefined) {
+      setTimeout(() => idle(all, { timeout: 4000 }), 500);
+    } else {
+      VIEWS.forEach(warm);
+    }
+  };
+  idle(all, { timeout: 4000 });
+}
+
+function applyTheme() {
+  const theme = localStorage.getItem('webui.theme');
+  if (theme === 'light' || theme === 'dark') {
+    document.documentElement.dataset.theme = theme;
+  }
+}
+
+applyTheme();
+listenPresses(document);
+listenAudio();
+listen();
+preloadViews();
+changeRoute();
+renderPanel();
+connect();

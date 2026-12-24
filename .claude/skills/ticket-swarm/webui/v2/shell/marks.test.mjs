@@ -1,0 +1,67 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { roundPips, tierLabel } from './marks.mjs';
+
+void test('the tier badge names the tier, from its key or its board name', () => {
+  for (const [model, tier] of [
+    ['tier1', 'tier1'],
+    ['tier2', 'tier2'],
+    ['tier3', 'tier3'],
+    ['Tier 1', 'tier1'],
+    ['Tier 2', 'tier2'],
+    ['TIER 3', 'tier3'],
+  ]) {
+    assert.equal(tierLabel({ model, effort: 'medium' }, model).model, tier);
+  }
+});
+
+void test('the effort lights 1 to 3 bars', () => {
+  for (const [effort, bars] of [
+    ['medium', 1],
+    ['high', 2],
+    ['xhigh', 3],
+  ]) {
+    assert.equal(tierLabel({ model: 'tier2', effort }, 'tier2').bars, bars, effort);
+  }
+});
+
+void test('a tier at the planned tier shows no climb', () => {
+  for (const model of ['tier1', 'tier2', 'tier3']) {
+    assert.ok(!tierLabel({ model, effort: 'medium' }, model).climbed, model);
+  }
+});
+
+void test('the climb counts the rungs above the planned tier', () => {
+  for (const [model, effort, planned, climbed] of [
+    ['tier1', 'high', 'tier1', 1],
+    ['tier1', 'xhigh', 'tier1', 2],
+    ['tier2', 'medium', 'tier1', 3],
+    ['tier3', 'xhigh', 'tier1', 8],
+    ['tier2', 'high', 'tier2', 1],
+    ['tier3', 'high', 'tier2', 4],
+  ]) {
+    assert.equal(tierLabel({ model, effort }, planned).climbed, climbed, `${model} ${effort} from ${planned}`);
+  }
+});
+
+void test('a tier below the planned tier shows no climb', () => {
+  assert.ok(!tierLabel({ model: 'tier1', effort: 'xhigh' }, 'tier3').climbed);
+});
+
+void test('the planned model of the board can start with a capital', () => {
+  assert.equal(tierLabel({ model: 'tier2', effort: 'medium' }, 'Tier 1').climbed, 3);
+});
+
+const rounds = (...verdicts) => verdicts.map((verdict, i) => ({ round: i + 1, verdict }));
+
+void test('one pip per round, in order', () => {
+  assert.deepEqual(roundPips(rounds('fail', 'soft', 'fail', 'pass')), ['fail', 'soft', 'fail', 'pass']);
+});
+
+void test('the running round has its own pip', () => {
+  assert.deepEqual(roundPips(rounds('fail', 'running')), ['fail', 'running']);
+});
+
+void test('a ticket with no round has no pip', () => {
+  assert.deepEqual(roundPips([]), []);
+});
